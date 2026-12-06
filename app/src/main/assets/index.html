@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b18">
+<title>NEXORA STORE</title>
+<style>
+:root{--bg:#080b18;--panel:#11182b;--panel2:#17223b;--line:#273657;--cyan:#56e7ff;--blue:#638bff;--purple:#b17cff;--text:#edf4ff;--muted:#9aaccb;--green:#6df0b2;--red:#ff718c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17254b 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#24163e 0,transparent 32%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#080b18eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px max(16px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:.16em;font-size:20px;color:var(--cyan);text-shadow:0 0 18px #56e7ff66}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.28em}
+.pill{border:1px solid #345174;border-radius:99px;padding:7px 11px;color:var(--green);font-size:11px;letter-spacing:.08em}
+main{max-width:1100px;margin:auto;padding:22px 16px 100px}.hero{padding:24px;border:1px solid #385078;border-radius:22px;background:linear-gradient(120deg,#172746dd,#1d1635dd);box-shadow:0 12px 45px #0005;margin-bottom:20px}
+.hero h1{font-size:clamp(25px,6vw,40px);margin:0 0 8px}.glow{background:linear-gradient(90deg,var(--cyan),#a78bfa);background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0 0 18px}
+.search{width:100%;padding:14px 16px;border-radius:13px;border:1px solid #3b5279;background:#080f20;color:var(--text);font-size:15px;outline:none}.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #56e7ff20}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{background:#0b1223;border:1px solid var(--line);padding:12px;border-radius:13px}.stat b{display:block;color:var(--cyan);font-size:20px}.stat span{color:var(--muted);font-size:11px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-title h2{font-size:17px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}.tile{border:1px solid var(--line);background:linear-gradient(145deg,#151f36,#0d1425);border-radius:16px;padding:15px;text-align:left;color:var(--text);cursor:pointer;min-height:104px;transition:.18s}.tile:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 8px 25px #56e7ff18}.tile .ico{font-size:22px;display:block;margin-bottom:9px}.tile b{display:block;font-size:13px}.tile small{color:var(--muted);font-size:11px}
+.panel{border:1px solid var(--line);background:#10182b;border-radius:18px;padding:17px;margin-top:16px}.panel h3{margin:0 0 14px}.row{display:flex;gap:9px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:130px;margin:7px 0}.field label{font-size:12px;color:var(--muted)}input,textarea,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #344766;background:#080f20;color:var(--text);font:inherit;outline:none}textarea{min-height:105px;resize:vertical}
+button.action{border:1px solid #45658d;background:linear-gradient(110deg,#163b55,#342457);color:white;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:650;margin:5px 4px 5px 0}button.action.primary{border-color:#56e7ff;background:linear-gradient(100deg,#087c9b,#5742a8)}button.action.danger{border-color:#8e4055;background:#421c31}
+.result{padding:12px;background:#081324;border:1px solid #294564;border-radius:10px;color:var(--green);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;min-height:20px}
+.hidden{display:none!important}.muted{color:var(--muted)}.back{margin-bottom:14px}.list{padding-left:20px;color:var(--muted);line-height:1.8}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;justify-content:center;gap:8px;padding:10px;background:#080b18ed;border-top:1px solid var(--line);backdrop-filter:blur(14px)}nav button{background:transparent;border:0;color:var(--muted);padding:8px 12px;border-radius:10px;font-size:12px}nav button.active{color:var(--cyan);background:#15243c}
+footer{text-align:center;color:#667a9b;font-size:11px;margin:30px 0 10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">NEXORA <span style="color:#b17cff">STORE</span><small>DIGITAL TOOL CENTER</small></div><span class="pill">● LOCAL MODE</span></header>
+<main>
+<section id="home">
+ <div class="hero"><h1>Yeni nesil <span class="glow">araç merkezi.</span></h1><p>Hesapla, dönüştür, düzenle ve üret. Araçların çevrimdışı da çalışır.</p>
+ <input id="search" class="search" placeholder="⌕  Araç ara... (ör. yüzde, metin, JSON)" oninput="renderTiles()">
+ <div class="stats"><div class="stat"><b id="toolCount">32+</b><span>Çalışan araç</span></div><div class="stat"><b id="favCount">0</b><span>Favori</span></div><div class="stat"><b id="noteCount">0</b><span>Not</span></div></div></div>
+ <div class="section-title"><h2>Kategoriler</h2><span>Bir araç seç</span></div><div id="tiles" class="grid"></div>
+ <div class="section-title"><h2>Hakkında</h2><span>NEXORA 2.0</span></div><div class="panel"><p class="muted">Bu sürüm tarayıcı tabanlıdır. Android telefonda ana ekrana eklenebilir; Termux'ta yerel sunucuyla açılabilir. Notlar bu cihazın tarayıcısında saklanır. İnternet bağlantısı veya hesap gerekmez.</p></div>
+</section>
+<section id="toolView" class="hidden"><button class="action back" onclick="goHome()">← Ana menü</button><div id="toolContent"></div></section>
+<section id="favorites" class="hidden"><h2>☆ Favoriler</h2><div id="favTiles" class="grid"></div></section>
+<section id="about" class="hidden"><h2>NEXORA hakkında</h2><div class="panel"><p>Versiyon: 2.0.0</p><p>Arayüz: HTML, CSS ve JavaScript</p><p>Çalışma: Yerel cihaz / çevrimdışı kullanım</p><p class="muted">Dosya erişimi ve bazı tarayıcı özellikleri Android sürümüne ve tarayıcı izinlerine bağlıdır. Bu uygulama mağaza sunucusu veya gerçek uygulama indirme servisi değildir; katalog arayüzü sonraki geliştirme aşamasıdır.</p></div></section>
+<footer>NEXORA STORE • BUILT FOR EVERYDAY TOOLS</footer>
+</main>
+<nav><button class="active" onclick="showTab('home',this)">⌂ Ana Sayfa</button><button onclick="showTab('favorites',this)">☆ Favoriler</button><button onclick="showTab('about',this)">ⓘ Hakkında</button></nav>
+<script>
+const tools=[
+{id:'calc',cat:'Hesaplama',icon:'∑',name:'Hesap makinesi',desc:'Dört işlem, üs, kök, yüzde'},
+{id:'scientific',cat:'Hesaplama',icon:'π',name:'Bilimsel hesaplama',desc:'Sin, cos, tan, log, ln'},
+{id:'stats',cat:'Hesaplama',icon:'▥',name:'İstatistik',desc:'Ortalama, medyan, min, max'},
+{id:'finance',cat:'Hesaplama',icon:'₺',name:'Finans hesapları',desc:'KDV, indirim, faiz, bahşiş'},
+{id:'length',cat:'Dönüştürücü',icon:'↔',name:'Uzunluk dönüştür',desc:'mm, cm, m, km, mil'},
+{id:'weight',cat:'Dönüştürücü',icon:'⚖',name:'Ağırlık dönüştür',desc:'mg, g, kg, pound'},
+{id:'temp',cat:'Dönüştürücü',icon:'℃',name:'Sıcaklık dönüştür',desc:'Celsius, Fahrenheit, Kelvin'},
+{id:'time',cat:'Dönüştürücü',icon:'◷',name:'Zaman dönüştür',desc:'Saniye, dakika, saat, gün'},
+{id:'data',cat:'Dönüştürücü',icon:'▤',name:'Veri boyutu',desc:'B, KB, MB, GB, TB'},
+{id:'textcount',cat:'Metin',icon:'¶',name:'Metin sayacı',desc:'Karakter, kelime, satır'},
+{id:'case',cat:'Metin',icon:'Aa',name:'Büyük/küçük harf',desc:'Metin biçimlendir'},
+{id:'reverse',cat:'Metin',icon:'⇄',name:'Metni ters çevir',desc:'Karakter sırasını tersine al'},
+{id:'removeSpace',cat:'Metin',icon:'␠',name:'Boşluk temizleyici',desc:'Fazla boşlukları kaldır'},
+{id:'json',cat:'Geliştirici',icon:'{}',name:'JSON biçimlendirici',desc:'JSON doğrula ve düzenle'},
+{id:'base64',cat:'Geliştirici',icon:'64',name:'Base64 dönüştürücü',desc:'Kodla ve çöz'},
+{id:'url',cat:'Geliştirici',icon:'↗',name:'URL kodlayıcı',desc:'URL encode/decode'},
+{id:'uuid',cat:'Geliştirici',icon:'#',name:'UUID üretici',desc:'Rastgele kimlik üret'},
+{id:'hash',cat:'Geliştirici',icon:'⌁',name:'SHA-256 özeti',desc:'Metin için özet üret'},
+{id:'color',cat:'Tasarım',icon:'◉',name:'Renk dönüştürücü',desc:'HEX ve RGB göster'},
+{id:'password',cat:'Güvenlik',icon:'✦',name:'Parola üretici',desc:'Rastgele güçlü parola'},
+{id:'random',cat:'Günlük',icon:'⚄',name:'Rastgele sayı',desc:'Aralıkta sayı üret'},
+{id:'coin',cat:'Eğlence',icon:'◐',name:'Yazı tura',desc:'Rastgele seçim'},
+{id:'dice',cat:'Eğlence',icon:'⚄',name:'Zar at',desc:'1–6 arasında sonuç'},
+{id:'date',cat:'Günlük',icon:'▦',name:'Tarih ve saat',desc:'Cihazın yerel saati'},
+{id:'stopwatch',cat:'Günlük',icon:'⏱',name:'Kronometre',desc:'Basit kronometre'},
+{id:'notes',cat:'Üretkenlik',icon:'▧',name:'Not defteri',desc:'Notları cihazda sakla'},
+{id:'todo',cat:'Üretkenlik',icon:'☑',name:'Görev listesi',desc:'Görev ekle ve tamamla'},
+{id:'filetext',cat:'Dosya',icon:'⇧',name:'Metin dosyası oku',desc:'Metin dosyasını aç'},
+{id:'download',cat:'Dosya',icon:'⇩',name:'Metin dosyası oluştur',desc:'İçeriği TXT olarak indir'},
+{id:'tip',cat:'Hesaplama',icon:'％',name:'Bahşiş hesaplayıcı',desc:'Kişi başı tutarı hesapla'},
+{id:'discount',cat:'Hesaplama',icon:'％',name:'İndirim hesaplayıcı',desc:'İndirimli fiyatı bul'},
+{id:'age',cat:'Günlük',icon:'♧',name:'Tarih farkı',desc:'İki tarih arasındaki gün'}
+];
+let favorites=JSON.parse(localStorage.getItem('nx_favs')||'[]');
+let notes=JSON.parse(localStorage.getItem('nx_notes')||'[]');
+let todos=JSON.parse(localStorage.getItem('nx_todos')||'[]');
+let stopwatchStart=null,watchTimer=null,elapsed=0;
+const $=id=>document.getElementById(id);
+function updateStats(){$('toolCount').textContent=tools.length+'+';$('favCount').textContent=favorites.length;$('noteCount').textContent=notes.length}
+function renderTiles(){let q=($('search')?.value||'').toLocaleLowerCase('tr');$('tiles').innerHTML='';tools.filter(t=>(t.name+' '+t.cat+' '+t.desc).toLocaleLowerCase('tr').includes(q)).forEach(t=>$('tiles').append(tile(t)))}
+function tile(t){let b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="ico">${t.icon}</span><b>${t.name}</b><small>${t.desc}</small><small style="display:block;margin-top:8px;color:#56e7ff">${t.cat}</small>`;b.onclick=()=>openTool(t.id);return b}
+function showTab(id,btn){['home','toolView','favorites','about'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='favorites'){let el=$('favTiles');el.innerHTML='';tools.filter(t=>favorites.includes(t.id)).forEach(t=>el.append(tile(t)));if(!el.children.length)el.innerHTML='<p class="muted">Henüz favori eklenmedi.</p>'}}
+function goHome(){showTab('home',document.querySelector('nav button'))}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('nx_favs',JSON.stringify(favorites));updateStats();let b=$('favBtn');if(b)b.textContent=favorites.includes(id)?'★ Favorilerden çıkar':'☆ Favorilere ekle'}
+function shell(t,body){$('home').classList.add('hidden');$('favorites').classList.add('hidden');$('about').classList.add('hidden');$('toolView').classList.remove('hidden');$('toolContent').innerHTML=`<div class="panel"><div class="section-title"><h2>${t.icon} ${t.name}</h2><span>${t.cat}</span></div><p class="muted">${t.desc}</p><button id="favBtn" class="action" onclick="toggleFav('${t.id}')">${favorites.includes(t.id)?'★ Favorilerden çıkar':'☆ Favorilere ekle'}</button>${body}<div id="result" class="result" aria-live="polite">Sonuç burada görüntülenir.</div></div>`}
+function val(id){return $(id).value}
+function out(s){$('result').textContent=String(s)}
+function field(id,label,placeholder='Değer'){return `<div class="field"><label>${label}</label><input id="${id}" placeholder="${placeholder}"></div>`}
+function select(id,label,opts){return `<div class="field"><label>${label}</label><select id="${id}">${opts.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>`}
+function btn(label,fn){return `<button class="action primary" onclick="${fn}">${label}</button>`}
+function openTool(id){let t=tools.find(x=>x.id===id);if(!t)return;let body='';
+switch(id){
+case'calc':body=field('a','İlk sayı')+select('op','İşlem',[['+','Toplama'],['-','Çıkarma'],['*','Çarpma'],['/','Bölme'],['^','Üs'],['%','İlk sayının ikinci sayı kadarı yüzde']])+field('b','İkinci sayı')+btn('Hesapla',`runCalc()`);break;
+case'scientific':body=field('x','Açı veya sayı')+select('op','İşlem',[['sin','sin (derece)'],['cos','cos (derece)'],['tan','tan (derece)'],['sqrt','Karekök'],['log','Log10'],['ln','Doğal log']])+btn('Hesapla','runSci()');break;
+case'stats':body=`<div class="field"><label>Sayıları virgülle ayır</label><textarea id="vals" placeholder="12, 15, 18, 20"></textarea></div>`+btn('İstatistikleri hesapla','runStats()');break;
+case'finance':body=field('amount','Tutar')+field('rate','Oran (%)')+select('kind','İşlem',[['vat','KDV ekle'],['discount','İndirim uygula'],['interest','Basit faiz']])+field('years','Süre (yıl) - faiz için')+btn('Hesapla','runFinance()');break;
+case'length':case'weight':case'time':case'data':{let maps={length:[['mm',.001],['cm',.01],['m',1],['km',1000],['mil',1609.344]],weight:[['mg',.000001],['g',.001],['kg',1],['lb',.45359237]],time:[['s',1],['dk',60],['saat',3600],['gün',86400]],data:[['B',1],['KB',1024],['MB',1048576],['GB',1073741824],['TB',1099511627776]]};let o=maps[id];body=field('x','Miktar')+select('from','Başlangıç birimi',o.map(x=>[x[0],x[0]]))+select('to','Hedef birim',o.map(x=>[x[0],x[0]]))+btn('Dönüştür',`runConvert('${id}')`);break}
+case'temp':body=field('x','Sıcaklık')+select('from','Başlangıç',[['C','Celsius'],['F','Fahrenheit'],['K','Kelvin']])+select('to','Hedef',[['C','Celsius'],['F','Fahrenheit'],['K','Kelvin']])+btn('Dönüştür','runTemp()');break;
+case'textcount':case'case':case'reverse':case'removeSpace':body=`<div class="field"><label>Metin</label><textarea id="txt" placeholder="Metnini buraya yaz..."></textarea></div>`+(id==='textcount'?btn('Say','runTextCount()'):id==='case'?btn('BÜYÜK HARF','runCase(true)')+btn('küçük harf','runCase(false)'):id==='reverse'?btn('Ters çevir','runReverse()'):btn('Boşlukları temizle','runSpaces()'));break;
+case'json':body=`<div class="field"><label>JSON metni</label><textarea id="txt" placeholder='{"name":"Nexora"}'></textarea></div>`+btn('Biçimlendir ve doğrula','runJSON()');break;
+case'base64':body=`<div class="field"><label>Metin</label><textarea id="txt"></textarea></div>`+btn('Base64 kodla','runB64(true)')+btn('Base64 çöz','runB64(false)');break;
+case'url':body=`<div class="field"><label>Metin / URL</label><textarea id="txt"></textarea></div>`+btn('URL kodla','runURL(true)')+btn('URL çöz','runURL(false)');break;
+case'uuid':body=btn('UUID üret','out(crypto.randomUUID())');break;
+case'hash':body=`<div class="field"><label>Özetlenecek metin</label><textarea id="txt"></textarea></div>`+btn('SHA-256 üret','runHash()');break;
+case'color':body=field('hex','HEX renk kodu','#56e7ff')+btn('RGB göster','runColor()');break;
+case'password':body=field('len','Parola uzunluğu (8-64)','16')+btn('Parola üret','runPassword()');break;
+case'random':body=field('min','Alt sınır','1')+field('max','Üst sınır','100')+btn('Sayı üret','runRandom()');break;
+case'coin':body=btn('Yazı / Tura','out(Math.random()<.5?"YAZI":"TURA")');break;
+case'dice':body=btn('Zar at','out(1+Math.floor(Math.random()*6))');break;
+case'date':body=btn('Saati yenile','out(new Date().toLocaleString("tr-TR"))');break;
+case'stopwatch':body=`<h2 id="clock" style="color:#56e7ff">00:00.0</h2>`+btn('Başlat / durdur','toggleWatch()')+btn('Sıfırla','resetWatch()');break;
+case'notes':body=`<div class="field"><label>Yeni not</label><textarea id="note" placeholder="Notunu yaz..."></textarea></div>`+btn('Notu kaydet','saveNote()')+`<div id="notesList"></div>`;break;
+case'todo':body=field('task','Yeni görev','Görev açıklaması')+btn('Görev ekle','addTodo()')+`<div id="todoList"></div>`;break;
+case'filetext':body=`<div class="field"><label>Metin dosyası seç</label><input id="file" type="file" accept=".txt,.md,.csv,.json,text/plain"></div>`+btn('Dosyayı oku','readFile()');break;
+case'download':body=`<div class="field"><label>Dosya içeriği</label><textarea id="txt"></textarea></div>`+field('filename','Dosya adı','nexora-notu.txt')+btn('TXT indir','downloadText()');break;
+case'tip':case'discount':body=field('amount','Hesap tutarı')+field('rate','Oran (%)')+(id==='tip'?field('people','Kişi sayısı','1'):'')+btn('Hesapla',id==='tip'?'runTip()':'runDiscount()');break;
+case'age':body=field('date1','Başlangıç tarihi','YYYY-AA-GG')+field('date2','Bitiş tarihi','YYYY-AA-GG')+btn('Gün farkını hesapla','runDateDiff()');break;
+}
+shell(t,body);if(id==='notes')renderNotes();if(id==='todo')renderTodos();
+}
+function num(id){let n=Number(val(id));if(!Number.isFinite(n))throw Error('Geçerli bir sayı gir.');return n}
+function safeRun(fn){try{fn()}catch(e){out('Hata: '+e.message)}}
+function runCalc(){safeRun(()=>{let a=num('a'),b=num('b'),op=val('op'),r;if(op==='+')r=a+b;else if(op==='-')r=a-b;else if(op==='*')r=a*b;else if(op==='/'){if(!b)throw Error('Sıfıra bölme yapılamaz.');r=a/b}else if(op==='^')r=a**b;else r=a*b/100;if(!Number.isFinite(r))throw Error('Sonuç hesaplanamadı.');out(r)})}
+function runSci(){safeRun(()=>{let x=num('x'),op=val('op'),r;if(op==='sin')r=Math.sin(x*Math.PI/180);if(op==='cos')r=Math.cos(x*Math.PI/180);if(op==='tan'){if(Math.abs(Math.cos(x*Math.PI/180))<1e-12)throw Error('Bu açıda tanımsız.');r=Math.tan(x*Math.PI/180)}if(op==='sqrt'){if(x<0)throw Error('Negatif sayının gerçek karekökü yok.');r=Math.sqrt(x)}if(op==='log'||op==='ln'){if(x<=0)throw Error('Logaritma girdisi sıfırdan büyük olmalı.');r=op==='log'?Math.log10(x):Math.log(x)}out(r)})}
+function runStats(){safeRun(()=>{let a=val('vals').split(',').map(x=>Number(x.trim()));if(!a.length||a.some(x=>!Number.isFinite(x)))throw Error('Virgülle ayrılmış geçerli sayılar gir.');a.sort((x,y)=>x-y);let sum=a.reduce((x,y)=>x+y,0),mid=a.length>>1,median=a.length%2?a[mid]:(a[mid-1]+a[mid])/2;out(`Sayı adedi: ${a.length}\nToplam: ${sum}\nOrtalama: ${sum/a.length}\nMedyan: ${median}\nMinimum: ${a[0]}\nMaksimum: ${a[a.length-1]}`)})}
+function runFinance(){safeRun(()=>{let a=num('amount'),r=num('rate'),k=val('kind');if(a<0||r<0)throw Error('Negatif tutar/oran kullanma.');let x=k==='vat'?a*(1+r/100):k==='discount'?a*(1-r/100):a*r*num('years')/100;out(x.toFixed(2))})}
+function runConvert(id){safeRun(()=>{let maps={length:{mm:.001,cm:.01,m:1,km:1000,mil:1609.344},weight:{mg:.000001,g:.001,kg:1,lb:.45359237},time:{s:1,dk:60,saat:3600,gün:86400},data:{B:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776}};let m=maps[id],x=num('x')*m[val('from')]/m[val('to')];out(x)})}
+function runTemp(){safeRun(()=>{let x=num('x'),f=val('from'),t=val('to'),c=f==='C'?x:f==='F'?(x-32)*5/9:x-273.15,r=t==='C'?c:t==='F'?c*9/5+32:c+273.15;out(r.toFixed(4)+' '+t)})}
+function runTextCount(){let s=val('txt');out(`Karakter: ${[...s].length}\nKelime: ${(s.trim().match(/\S+/g)||[]).length}\nSatır: ${s? s.split(/\r\n|\r|\n/).length:0}`)}
+function runCase(up){out(up?val('txt').toLocaleUpperCase('tr-TR'):val('txt').toLocaleLowerCase('tr-TR'))}
+function runReverse(){out([...val('txt')].reverse().join(''))}
+function runSpaces(){out(val('txt').trim().replace(/\s+/g,' '))}
+function runJSON(){safeRun(()=>out(JSON.stringify(JSON.parse(val('txt')),null,2)))}
+function runB64(enc){safeRun(()=>{let s=val('txt');out(enc?btoa(unescape(encodeURIComponent(s))):decodeURIComponent(escape(atob(s.trim()))))})}
+function runURL(enc){let s=val('txt');out(enc?encodeURIComponent(s):decodeURIComponent(s))}
+async function runHash(){try{let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(val('txt')));out([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''))}catch(e){out('SHA-256 için güvenli tarayıcı bağlamı gerekli (HTTPS veya localhost).')}}
+function runColor(){safeRun(()=>{let h=val('hex').trim().replace('#','');if(!/^[0-9a-fA-F]{6}$/.test(h))throw Error('6 haneli HEX gir.');let n=parseInt(h,16);out(`RGB(${n>>16}, ${(n>>8)&255}, ${n&255})`)})}
+function runPassword(){safeRun(()=>{let n=num('len');if(!Number.isInteger(n)||n<8||n>64)throw Error('Uzunluk 8-64 arasında olmalı.');let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_';let a=new Uint32Array(n);crypto.getRandomValues(a);out([...a].map(x=>chars[x%chars.length]).join(''))})}
+function runRandom(){safeRun(()=>{let a=num('min'),b=num('max');if(!Number.isInteger(a)||!Number.isInteger(b)||a>b)throw Error('Tam sayı aralığını kontrol et.');out(Math.floor(Math.random()*(b-a+1))+a)})}
+function runTip(){safeRun(()=>{let a=num('amount'),r=num('rate'),p=num('people');if(a<0||r<0||p<1||!Number.isInteger(p))throw Error('Tutar/oran/kişi sayısını kontrol et.');out(`Bahşiş: ${(a*r/100).toFixed(2)}\nToplam: ${(a*(1+r/100)).toFixed(2)}\nKişi başı: ${(a*(1+r/100)/p).toFixed(2)}`)})}
+function runDiscount(){safeRun(()=>{let a=num('amount'),r=num('rate');if(a<0||r<0||r>100)throw Error('İndirim oranı 0-100 arasında olmalı.');out(`İndirim: ${(a*r/100).toFixed(2)}\nYeni fiyat: ${(a*(1-r/100)).toFixed(2)}`)})}
+function runDateDiff(){safeRun(()=>{let a=new Date(val('date1')),b=new Date(val('date2'));if(isNaN(a)||isNaN(b))throw Error('İki geçerli tarih gir.');out(Math.abs(Math.round((b-a)/86400000))+' gün')})}
+function saveNote(){let s=val('note').trim();if(!s){out('Boş not kaydedilmedi.');return}notes.unshift({text:s,date:new Date().toLocaleString('tr-TR')});localStorage.setItem('nx_notes',JSON.stringify(notes));updateStats();renderNotes();out('Not cihazına kaydedildi.')}
+function renderNotes(){let el=$('notesList');if(!el)return;el.innerHTML=notes.map((n,i)=>`<div class="panel"><small class="muted">${n.date}</small><p>${escapeHTML(n.text)}</p><button class="action danger" onclick="deleteNote(${i})">Sil</button></div>`).join('')||'<p class="muted">Henüz not yok.</p>'}
+function deleteNote(i){notes.splice(i,1);localStorage.setItem('nx_notes',JSON.stringify(notes));updateStats();renderNotes()}
+function addTodo(){let s=val('task').trim();if(!s){out('Görev boş olamaz.');return}todos.push({text:s,done:false});localStorage.setItem('nx_todos',JSON.stringify(todos));renderTodos();out('Görev eklendi.')}
+function renderTodos(){let el=$('todoList');if(!el)return;el.innerHTML=todos.map((t,i)=>`<div class="panel"><label><input type="checkbox" style="width:auto" ${t.done?'checked':''} onchange="toggleTodo(${i})"> ${escapeHTML(t.text)}</label><button class="action danger" onclick="deleteTodo(${i})">Sil</button></div>`).join('')||'<p class="muted">Görev yok.</p>'}
+function toggleTodo(i){todos[i].done=!todos[i].done;localStorage.setItem('nx_todos',JSON.stringify(todos));renderTodos()}
+function deleteTodo(i){todos.splice(i,1);localStorage.setItem('nx_todos',JSON.stringify(todos));renderTodos()}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function readFile(){let f=$('file').files[0];if(!f){out('Önce dosya seç.');return}let r=new FileReader();r.onload=()=>out(r.result);r.onerror=()=>out('Dosya okunamadı.');r.readAsText(f)}
+function downloadText(){let blob=new Blob([val('txt')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=(val('filename').trim()||'nexora-notu.txt');a.click();URL.revokeObjectURL(url);out('İndirme başlatıldı.')}
+function toggleWatch(){if(watchTimer){clearInterval(watchTimer);watchTimer=null;elapsed+=Date.now()-stopwatchStart}else{stopwatchStart=Date.now();watchTimer=setInterval(()=>{let ms=elapsed+Date.now()-stopwatchStart;$('clock').textContent=`${String(Math.floor(ms/60000)).padStart(2,'0')}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}.${Math.floor(ms%1000/100)}`},100)}}
+function resetWatch(){if(watchTimer)clearInterval(watchTimer);watchTimer=null;elapsed=0;stopwatchStart=null;$('clock').textContent='00:00.0'}
+renderTiles();updateStats();
+</script>
+</body></html>
