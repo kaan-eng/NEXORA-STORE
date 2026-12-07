@@ -13,5 +13,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
+    </application><application
+    android:allowBackup="false"
+    android:label="NEXORA STORE"
+    android:icon="@drawable/nexora_logo"
+    android:roundIcon="@drawable/nexora_logo"
+    android:theme="@android:style/Theme.Material.NoActionBar"
+    android:usesCleartextTraffic="false">
 </manifest>
