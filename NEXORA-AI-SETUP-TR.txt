@@ -1,0 +1,8 @@
+NEXORA AI kurulumu
+
+1) Proje içindeki server/ klasörünü bir Node.js 20+ host üzerinde yayınla.
+2) Host üzerindeki gizli environment variable olarak OPENAI_API_KEY ekle. Anahtarı GitHub'a veya APK içine koyma.
+3) /health kontrolü başarılı olduktan sonra HTTPS sunucu adresini APK > NEXORA AI > Bağlantı ayarları alanına yaz.
+4) Android APK'yı GitHub Actions ile yeniden derle.
+
+Gerekli değişkenler ve ayrıntılı açıklamalar README_TR.txt dosyasındadır.

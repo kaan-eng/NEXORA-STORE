@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: nexora-ai-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6.2-sol
+      - key: MAX_OUTPUT_TOKENS
+        value: "1200"
+      - key: MAX_INPUT_CHARS
+        value: "14000"
+      - key: RATE_LIMIT_MAX
+        value: "40"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "600000"

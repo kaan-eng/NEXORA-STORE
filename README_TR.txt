@@ -32,3 +32,31 @@ NEXORA STORE – OKUL ARAÇLARI GÜNCELLEMESİ
 - Yüzde bulma aracı eklendi.
 - Temel geometri yardımcısı eklendi.
 - Mevcut araçlar, favoriler, notlar ve görev listesi korunmuştur.
+
+
+NEXORA AI 2.1 — AI sohbet ekranı ve sunucu
+================================================
+
+Android uygulamasında NEXORA AI sekmesi eklendi. AI bağlantısı için server klasöründeki Node.js servisi internette HTTPS ile yayımlanmalıdır. Uygulamayı tek başına derlemek AI servisini otomatik yayımlamaz.
+
+SUNUCUYU YAYINLAMA (YETİŞKİN DESTEĞİYLE)
+1. Bu projeyi GitHub deposuna gönder.
+2. Render gibi bir Node.js hosting hizmetinde kök dizin olarak `server` klasörünü seç veya projedeki render.yaml yapılandırmasını kullan.
+3. Sunucunun gizli environment ayarına OPENAI_API_KEY ekle. Gerçek anahtarı APK, HTML, GitHub deposu veya sohbet içine yazma.
+4. OPENAI_MODEL için varsayılan gpt-6.2-sol kullanılabilir. İstersen sağlayıcının hesabında erişilebilir başka bir model seçilebilir.
+5. Yayınlanan HTTPS sunucu adresini kopyala.
+6. APK içindeki NEXORA AI > Bağlantı ayarları bölümüne bu adresi girip kaydet.
+7. GET /health adresi {"ok":true} veriyorsa sunucu çalışıyor demektir.
+
+GELİŞTİRİCİ TESTİ
+- Node.js 20 veya üzeri gerekir.
+- server klasöründe: npm start
+- Üretim ortamında OPENAI_API_KEY değişkeni sunucuya güvenli biçimde eklenmelidir.
+
+ÖNEMLİ
+- API anahtarı yalnızca sunucuda tutulur; Android istemcisine gönderilmez.
+- Kamuya açık bir uygulamada sınırsız ve ücretsiz kullanım garanti edilemez. AI sağlayıcısının kota, fiyat ve hız sınırları geçerlidir. Sunucudaki IP tabanlı temel istek sınırı, hesabın kötüye kullanımını ve beklenmedik faturaları azaltmak içindir; günlük kullanıcı üyelik kotası değildir.
+- AI kullanımı sağlayıcıya ücret çıkarabilir. 18 yaşından küçük kullanıcılar hesap ve faturalandırma işlemlerini ebeveyn/vasisinin izni ve yardımıyla yürütmelidir.
+- Sohbet geçmişi cihazda yerel olarak tutulur. Sohbet içeriği yanıt oluşturmak için sunucuya ve AI sağlayıcısına iletilir.
+- AI yanıtları hata içerebilir; önemli bilgi ve okul çalışmaları doğrulanmalıdır.
+- Bu kaynak kodu hazırlandı; bulut sunucusu henüz dağıtılmadı ve gerçek API anahtarı eklenmedi.

@@ -23,25 +23,66 @@ button.action{border:1px solid #45658d;background:linear-gradient(110deg,#163b55
 .hidden{display:none!important}.muted{color:var(--muted)}.back{margin-bottom:14px}.list{padding-left:20px;color:var(--muted);line-height:1.8}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;justify-content:center;gap:8px;padding:10px;background:#080b18ed;border-top:1px solid var(--line);backdrop-filter:blur(14px)}nav button{background:transparent;border:0;color:var(--muted);padding:8px 12px;border-radius:10px;font-size:12px}nav button.active{color:var(--cyan);background:#15243c}
 footer{text-align:center;color:#667a9b;font-size:11px;margin:30px 0 10px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.calc-card{border:1px solid #365779;border-radius:22px;padding:17px;margin:0 0 20px;background:linear-gradient(145deg,#111f37,#17142d 78%);box-shadow:0 14px 42px #0006, inset 0 1px #ffffff0d}.calc-top{display:flex;justify-content:space-between;align-items:center}.calc-kicker{font-size:10px;letter-spacing:.16em;color:var(--cyan);font-weight:800}.calc-caption{font-size:13px;color:var(--muted);margin-top:4px}.calc-live{font-size:10px;color:var(--green);letter-spacing:.1em}.calc-display{margin:16px 0 13px;padding:16px 13px;min-height:72px;border:1px solid #304969;border-radius:13px;background:#070e1c;text-align:right;font-size:clamp(28px,8vw,38px);font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere;color:#f3f8ff;box-shadow:inset 0 3px 14px #0008}.calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.calc-key{min-height:54px;border:1px solid #2c4262;border-radius:13px;background:linear-gradient(145deg,#1a2942,#101a2e);color:var(--text);font-size:19px;font-weight:700;cursor:pointer}.calc-key:active{transform:scale(.97);border-color:var(--cyan)}.calc-key.utility{color:#8feaff;background:#10283a}.calc-key.operator{color:#c5a4ff;background:#251c3c;border-color:#4a3970}.calc-key.equals{color:#06121b;background:linear-gradient(120deg,#56e7ff,#9c8cff);border:0}.calc-hint{font-size:11px;color:var(--muted);margin:12px 2px 0}.study-tip{padding:12px;border-radius:12px;border:1px solid #315579;background:#0a1728;color:#b9cce8;font-size:12px;margin:10px 0}@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+.ai-launch{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:17px 18px;margin:0 0 18px;border:1px solid #39708c;border-radius:18px;color:var(--text);background:linear-gradient(115deg,#102b42,#21183c);box-shadow:0 10px 32px #0005;cursor:pointer}
+.ai-launch strong{display:block;font-size:17px;color:var(--cyan);letter-spacing:.06em}.ai-launch small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.ai-launch .ai-mark{font-size:27px;color:#a78bfa;text-shadow:0 0 18px #56e7ff66}
+.ai-hero{border:1px solid #365779;border-radius:20px;padding:18px;background:linear-gradient(125deg,#122b43,#211936);margin-bottom:14px}.ai-hero h2{margin:0 0 7px;color:var(--cyan);font-size:22px}.ai-hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.ai-config{margin:12px 0 15px}.ai-config summary{color:var(--cyan);cursor:pointer;font-size:13px;font-weight:700}.ai-config .field{margin-top:12px}.ai-config input{font-size:13px}.ai-hint{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.ai-chat-log{display:flex;flex-direction:column;gap:11px;min-height:180px;max-height:52vh;overflow-y:auto;padding:4px 1px 12px;scroll-behavior:smooth}.ai-msg{max-width:92%;border:1px solid var(--line);border-radius:15px;padding:12px 13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:14px}.ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,#12394b,#252044);border-color:#38647d}.ai-msg.assistant{align-self:flex-start;background:#101a2d}.ai-msg .ai-author{display:block;color:var(--cyan);font-size:10px;letter-spacing:.1em;font-weight:800;margin-bottom:6px}.ai-msg.user .ai-author{color:#c2a6ff}.ai-empty{padding:22px 14px;text-align:center;border:1px dashed #385078;border-radius:15px;color:var(--muted);font-size:13px;line-height:1.6}.ai-chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.ai-chip{border:1px solid #345174;background:#0c1729;color:#c4d5ee;border-radius:99px;padding:8px 10px;font-size:11px;cursor:pointer}.ai-composer{position:sticky;bottom:70px;padding:10px;border:1px solid #345174;border-radius:16px;background:#0b1324;box-shadow:0 12px 32px #0008}.ai-composer textarea{min-height:54px;max-height:130px;resize:vertical;border:0;background:transparent;padding:7px 5px;box-shadow:none}.ai-composer .row{align-items:center;justify-content:space-between}.ai-status{font-size:11px;color:var(--muted);padding:5px 2px;min-height:21px}.ai-send{min-width:100px}.ai-send:disabled{opacity:.55;cursor:wait}.ai-footnote{font-size:10px;line-height:1.5;color:#8194b5;margin:10px 2px}
+@media(min-width:700px){.ai-chat-log{max-height:560px}.ai-msg{max-width:78%}.ai-composer{bottom:76px}}
+
 </style>
 </head>
 <body>
-<header><div class="brand">NEXORA <span style="color:#b17cff">STORE</span><small>DIGITAL TOOL CENTER</small></div><span class="pill">● LOCAL MODE</span></header>
+<header><div class="brand">NEXORA <span style="color:#b17cff">STORE</span><small>CALCULATOR • STUDY • TOOLS</small></div><span class="pill">● OFFLINE READY</span></header>
 <main>
 <section id="home">
- <div class="hero"><h1>Yeni nesil <span class="glow">araç merkezi.</span></h1><p>Hesapla, dönüştür, düzenle ve üret. Araçların çevrimdışı da çalışır.</p>
+ <button class="ai-launch" onclick="showTab('ai',document.getElementById('aiNav'))"><span><strong>✦ NEXORA AI</strong><small>Çalış, öğren, sorularını sohbet ederek sor</small></span><span class="ai-mark">✧</span></button>
+ <section class="calc-card" aria-label="Hesap makinesi">
+  <div class="calc-top"><div><span class="calc-kicker">NEXORA • HESAP MAKİNESİ</span><div class="calc-caption">Hızlı hesaplama alanı</div></div><span class="calc-live">● HAZIR</span></div>
+  <div id="calcDisplay" class="calc-display" aria-live="polite">0</div>
+  <div class="calc-keys">
+   <button class="calc-key utility" onclick="calcClear()">AC</button><button class="calc-key utility" onclick="calcPress('(')">(</button><button class="calc-key utility" onclick="calcPress(')')">)</button><button class="calc-key operator" onclick="calcPress('/')">÷</button>
+   <button class="calc-key" onclick="calcPress('7')">7</button><button class="calc-key" onclick="calcPress('8')">8</button><button class="calc-key" onclick="calcPress('9')">9</button><button class="calc-key operator" onclick="calcPress('*')">×</button>
+   <button class="calc-key" onclick="calcPress('4')">4</button><button class="calc-key" onclick="calcPress('5')">5</button><button class="calc-key" onclick="calcPress('6')">6</button><button class="calc-key operator" onclick="calcPress('-')">−</button>
+   <button class="calc-key" onclick="calcPress('1')">1</button><button class="calc-key" onclick="calcPress('2')">2</button><button class="calc-key" onclick="calcPress('3')">3</button><button class="calc-key operator" onclick="calcPress('+')">+</button>
+   <button class="calc-key utility" onclick="calcBackspace()">⌫</button><button class="calc-key" onclick="calcPress('0')">0</button><button class="calc-key" onclick="calcPress('.')">.</button><button class="calc-key equals" onclick="calcEquals()">=</button>
+  </div>
+  <p class="calc-hint">Bilimsel işlemler ve ders yardımcıları aşağıdaki araçlar bölümünde.</p>
+ </section>
+ <div class="hero"><h1>Derslerin ve günlük hayatın için <span class="glow">akıllı araçlar.</span></h1><p>Hesapla, öğren, dönüştür ve notlarını düzenle. Temel araçlar çevrimdışı çalışır.</p>
  <input id="search" class="search" placeholder="⌕  Araç ara... (ör. yüzde, metin, JSON)" oninput="renderTiles()">
  <div class="stats"><div class="stat"><b id="toolCount">32+</b><span>Çalışan araç</span></div><div class="stat"><b id="favCount">0</b><span>Favori</span></div><div class="stat"><b id="noteCount">0</b><span>Not</span></div></div></div>
- <div class="section-title"><h2>Kategoriler</h2><span>Bir araç seç</span></div><div id="tiles" class="grid"></div>
+ <div class="section-title"><h2>Ders ve yardımcı araçlar</h2><span>Bir araç seç</span></div><div id="tiles" class="grid"></div>
  <div class="section-title"><h2>Hakkında</h2><span>NEXORA 2.0</span></div><div class="panel"><p class="muted">Bu sürüm tarayıcı tabanlıdır. Android telefonda ana ekrana eklenebilir; Termux'ta yerel sunucuyla açılabilir. Notlar bu cihazın tarayıcısında saklanır. İnternet bağlantısı veya hesap gerekmez.</p></div>
 </section>
 <section id="toolView" class="hidden"><button class="action back" onclick="goHome()">← Ana menü</button><div id="toolContent"></div></section>
 <section id="favorites" class="hidden"><h2>☆ Favoriler</h2><div id="favTiles" class="grid"></div></section>
-<section id="about" class="hidden"><h2>NEXORA hakkında</h2><div class="panel"><p>Versiyon: 2.0.0</p><p>Arayüz: HTML, CSS ve JavaScript</p><p>Çalışma: Yerel cihaz / çevrimdışı kullanım</p><p class="muted">Dosya erişimi ve bazı tarayıcı özellikleri Android sürümüne ve tarayıcı izinlerine bağlıdır. Bu uygulama mağaza sunucusu veya gerçek uygulama indirme servisi değildir; katalog arayüzü sonraki geliştirme aşamasıdır.</p></div></section>
+<section id="about" class="hidden"><h2>NEXORA hakkında</h2><div class="panel"><p>Versiyon: 2.1.0</p><p>Arayüz: HTML, CSS ve JavaScript</p><p>Çalışma: Yerel cihaz / çevrimdışı araçlar + çevrimiçi AI</p><p class="muted">AI özellikleri için güvenli bir çevrimiçi sunucu adresi gerekir. Hesap makinesi ve diğer yerel araçlar çevrimdışı çalışmaya devam eder.</p></div></section>
+<section id="ai" class="hidden">
+ <div class="section-title"><h2>✦ NEXORA AI</h2><span>ÇEVRİMİÇİ ASİSTAN</span></div>
+ <div class="ai-hero"><h2>Merhaba, ben NEXORA AI.</h2><p>Merak ettiklerini sor; ders, matematik, yazı, kodlama ve günlük konularda birlikte çalışalım.</p></div>
+ <details class="panel ai-config" id="aiConfig">
+  <summary>Bağlantı ayarları</summary>
+  <div class="field"><label for="aiEndpoint">NEXORA AI sunucu adresi</label><input id="aiEndpoint" type="url" inputmode="url" placeholder="https://senin-sunucun.onrender.com"></div>
+  <button class="action primary" onclick="saveAiEndpoint()">Sunucu adresini kaydet</button>
+  <p class="ai-hint">Bu alan, AI sunucusu internette yayımlandıktan sonra doldurulur. Adres HTTPS ile başlamalı ve yalnızca sunucunun ana adresi olmalıdır.</p>
+ </details>
+ <div id="aiChatLog" class="ai-chat-log" role="log" aria-live="polite"></div>
+ <div class="ai-chips">
+  <button class="ai-chip" onclick="useAiPrompt('Bu matematik konusunu adım adım anlatır mısın?')">Matematik anlat</button>
+  <button class="ai-chip" onclick="useAiPrompt('Bana bir çalışma planı hazırlar mısın?')">Çalışma planı</button>
+  <button class="ai-chip" onclick="useAiPrompt('Bu kodu açıklayıp hatalarını bulmama yardım eder misin?')">Kodlama yardımı</button>
+ </div>
+ <div class="ai-composer"><textarea id="aiInput" rows="2" maxlength="4000" placeholder="NEXORA AI'ye bir şey sor..." aria-label="Mesajın"></textarea><div class="row"><span class="muted" style="font-size:10px">Göndermek için Enter · Yeni satır için Shift+Enter</span><button id="aiSend" class="action primary ai-send" onclick="sendAiMessage()">Gönder ➤</button></div></div>
+ <div id="aiStatus" class="ai-status" role="status">Sunucu adresi ayarlanınca çevrimiçi sohbet açılır.</div>
+ <p class="ai-footnote">Sohbet geçmişi bu cihazda saklanır. Mesajların yanıtlanması için metinler AI sunucusuna ve seçilen AI sağlayıcısına gönderilir. Parola veya özel bilgileri sohbete yazma. AI yanıtlarında hata olabilir; önemli bilgileri doğrula.</p>
+ <button class="action" onclick="clearAiChat()">Sohbeti temizle</button>
+</section>
 <footer>NEXORA STORE • BUILT FOR EVERYDAY TOOLS</footer>
 </main>
-<nav><button class="active" onclick="showTab('home',this)">⌂ Ana Sayfa</button><button onclick="showTab('favorites',this)">☆ Favoriler</button><button onclick="showTab('about',this)">ⓘ Hakkında</button></nav>
+<nav><button class="active" onclick="showTab('home',this)">⌂ Ana Sayfa</button><button id="aiNav" onclick="showTab('ai',this)">✦ NEXORA AI</button><button onclick="showTab('favorites',this)">☆ Favoriler</button><button onclick="showTab('about',this)">ⓘ Hakkında</button></nav>
 <script>
 const tools=[
 {id:'calc',cat:'Hesaplama',icon:'∑',name:'Hesap makinesi',desc:'Dört işlem, üs, kök, yüzde'},
@@ -75,17 +116,44 @@ const tools=[
 {id:'download',cat:'Dosya',icon:'⇩',name:'Metin dosyası oluştur',desc:'İçeriği TXT olarak indir'},
 {id:'tip',cat:'Hesaplama',icon:'％',name:'Bahşiş hesaplayıcı',desc:'Kişi başı tutarı hesapla'},
 {id:'discount',cat:'Hesaplama',icon:'％',name:'İndirim hesaplayıcı',desc:'İndirimli fiyatı bul'},
-{id:'age',cat:'Günlük',icon:'♧',name:'Tarih farkı',desc:'İki tarih arasındaki gün'}
+{id:'age',cat:'Günlük',icon:'♧',name:'Tarih farkı',desc:'İki tarih arasındaki gün'},
+{id:'multiplication',cat:'Ders',icon:'×',name:'Çarpım tablosu',desc:'Çarpma alıştırması yap'},
+{id:'fraction',cat:'Ders',icon:'½',name:'Kesir hesaplayıcı',desc:'Kesirleri sadeleştir ve işle'},
+{id:'percentlesson',cat:'Ders',icon:'％',name:'Yüzde bulma',desc:'Bir sayının yüzdesini hesapla'},
+{id:'geometry',cat:'Ders',icon:'△',name:'Geometri yardımcısı',desc:'Dikdörtgen, üçgen ve daire'}
 ];
 let favorites=JSON.parse(localStorage.getItem('nx_favs')||'[]');
 let notes=JSON.parse(localStorage.getItem('nx_notes')||'[]');
 let todos=JSON.parse(localStorage.getItem('nx_todos')||'[]');
 let stopwatchStart=null,watchTimer=null,elapsed=0;
 const $=id=>document.getElementById(id);
+let calcExpression='';
+let currentMultiplicationAnswer=null;
+function calcRefresh(){const d=$('calcDisplay');if(d)d.textContent=calcExpression||'0'}
+function calcPress(v){if(calcExpression.length>48)return;if(v==='.'&&/[0-9.]+$/.test(calcExpression)){let m=calcExpression.match(/[0-9.]+$/)[0];if(m.includes('.'))return}calcExpression+=v;calcRefresh()}
+function calcClear(){calcExpression='';calcRefresh()}
+function calcBackspace(){calcExpression=calcExpression.slice(0,-1);calcRefresh()}
+function evaluateMathExpression(input){
+ const tokens=input.match(/(?:\d+(?:\.\d*)?|\.\d+)|[()+\-*/]/g)||[];
+ if(tokens.join('')!==input.replace(/\s+/g,''))throw Error('Geçersiz işlem');
+ let pos=0;
+ function primary(){let t=tokens[pos++];if(t==='+'||t==='-'){let v=primary();return t==='-'?-v:v}if(t==='('){let v=expression();if(tokens[pos++]!==')')throw Error('Parantezleri kontrol et');return v}if(t===undefined||!/^\d/.test(t)&&!/^\.\d/.test(t))throw Error('Sayı bekleniyor');return Number(t)}
+ function power(){let v=primary();return v}
+ function term(){let v=power();while(tokens[pos]==='*'||tokens[pos]==='/'){let op=tokens[pos++],r=power();if(op==='/'&&r===0)throw Error('Sıfıra bölme yapılamaz');v=op==='*'?v*r:v/r}return v}
+ function expression(){let v=term();while(tokens[pos]==='+'||tokens[pos]==='-'){let op=tokens[pos++],r=term();v=op==='+'?v+r:v-r}return v}
+ if(!tokens.length)throw Error('Önce işlem gir');let result=expression();if(pos!==tokens.length||!Number.isFinite(result))throw Error('İşlem hesaplanamadı');return result;
+}
+function calcEquals(){try{let r=evaluateMathExpression(calcExpression);calcExpression=String(Number(r.toPrecision(12)));calcRefresh()}catch(e){$('calcDisplay').textContent=e.message;}}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){let t=b;b=a%b;a=t}return a||1}
+function newMultiplicationQuestion(){let n=Number(val('tableNo'));if(!n)n=1;let k=1+Math.floor(Math.random()*12);currentMultiplicationAnswer=n*k;out(`${n} × ${k} = ?`)}
+function checkMultiplicationAnswer(){if(currentMultiplicationAnswer===null){out('Önce yeni soru oluştur.');return}let a=Number(val('studentAnswer'));if(!Number.isFinite(a)){out('Bir sayı gir.');return}out(a===currentMultiplicationAnswer?'Doğru cevap! Tebrikler.':`Tekrar dene. İpucu: sonuç ${currentMultiplicationAnswer}.`);currentMultiplicationAnswer=null}
+function runFraction(){safeRun(()=>{let a=num('num1'),b=num('den1'),c=num('num2'),d=num('den2'),op=val('fractionOp');if(!Number.isInteger(a)||!Number.isInteger(b)||!Number.isInteger(c)||!Number.isInteger(d)||b===0||d===0)throw Error('Pay ve paydalar tam sayı olmalı; payda sıfır olamaz.');let n,den;if(op==='+'){n=a*d+c*b;den=b*d}else if(op==='-'){n=a*d-c*b;den=b*d}else if(op==='*'){n=a*c;den=b*d}else{if(c===0)throw Error('Sıfıra bölme yapılamaz.');n=a*d;den=b*c}if(den<0){n=-n;den=-den}let g=gcd(n,den);n/=g;den/=g;out(`Sonuç: ${n}/${den}${den===1?' (tam sayı: '+n+')':''}`)})}
+function runLessonPercent(){safeRun(()=>{let a=num('percentBase'),r=num('percentRate'),m=val('percentMode');if(r<0)throw Error('Yüzde oranı negatif olamaz.');let x=m==='of'?a*r/100:m==='add'?a*(1+r/100):a*(1-r/100);out(`Sonuç: ${Number(x.toFixed(6))}`)})}
+function runGeometry(){safeRun(()=>{let shape=val('shape'),a=num('measureA'),b=num('measureB'),area,perimeter;if(a<=0)throw Error('Ölçüler sıfırdan büyük olmalı.');if(shape==='rect'){if(b<=0)throw Error('İkinci kenar sıfırdan büyük olmalı.');area=a*b;perimeter=2*(a+b)}else if(shape==='triangle'){if(b<=0)throw Error('Yükseklik sıfırdan büyük olmalı.');area=a*b/2;out(`Alan: ${area}\n(Not: Bu girişlerle çevre hesaplanamaz.)`);return}else{area=Math.PI*a*a;perimeter=2*Math.PI*a}out(`Alan: ${Number(area.toFixed(4))}\nÇevre: ${Number(perimeter.toFixed(4))}`)})}
 function updateStats(){$('toolCount').textContent=tools.length+'+';$('favCount').textContent=favorites.length;$('noteCount').textContent=notes.length}
 function renderTiles(){let q=($('search')?.value||'').toLocaleLowerCase('tr');$('tiles').innerHTML='';tools.filter(t=>(t.name+' '+t.cat+' '+t.desc).toLocaleLowerCase('tr').includes(q)).forEach(t=>$('tiles').append(tile(t)))}
 function tile(t){let b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="ico">${t.icon}</span><b>${t.name}</b><small>${t.desc}</small><small style="display:block;margin-top:8px;color:#56e7ff">${t.cat}</small>`;b.onclick=()=>openTool(t.id);return b}
-function showTab(id,btn){['home','toolView','favorites','about'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='favorites'){let el=$('favTiles');el.innerHTML='';tools.filter(t=>favorites.includes(t.id)).forEach(t=>el.append(tile(t)));if(!el.children.length)el.innerHTML='<p class="muted">Henüz favori eklenmedi.</p>'}}
+function showTab(id,btn){['home','toolView','favorites','about','ai'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='favorites'){let el=$('favTiles');el.innerHTML='';tools.filter(t=>favorites.includes(t.id)).forEach(t=>el.append(tile(t)));if(!el.children.length)el.innerHTML='<p class="muted">Henüz favori eklenmedi.</p>'}if(id==='ai'){renderAiMessages();$('aiEndpoint').value=localStorage.getItem('nx_ai_endpoint')||''}}
 function goHome(){showTab('home',document.querySelector('nav button'))}
 function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('nx_favs',JSON.stringify(favorites));updateStats();let b=$('favBtn');if(b)b.textContent=favorites.includes(id)?'★ Favorilerden çıkar':'☆ Favorilere ekle'}
 function shell(t,body){$('home').classList.add('hidden');$('favorites').classList.add('hidden');$('about').classList.add('hidden');$('toolView').classList.remove('hidden');$('toolContent').innerHTML=`<div class="panel"><div class="section-title"><h2>${t.icon} ${t.name}</h2><span>${t.cat}</span></div><p class="muted">${t.desc}</p><button id="favBtn" class="action" onclick="toggleFav('${t.id}')">${favorites.includes(t.id)?'★ Favorilerden çıkar':'☆ Favorilere ekle'}</button>${body}<div id="result" class="result" aria-live="polite">Sonuç burada görüntülenir.</div></div>`}
@@ -121,6 +189,10 @@ case'filetext':body=`<div class="field"><label>Metin dosyası seç</label><input
 case'download':body=`<div class="field"><label>Dosya içeriği</label><textarea id="txt"></textarea></div>`+field('filename','Dosya adı','nexora-notu.txt')+btn('TXT indir','downloadText()');break;
 case'tip':case'discount':body=field('amount','Hesap tutarı')+field('rate','Oran (%)')+(id==='tip'?field('people','Kişi sayısı','1'):'')+btn('Hesapla',id==='tip'?'runTip()':'runDiscount()');break;
 case'age':body=field('date1','Başlangıç tarihi','YYYY-AA-GG')+field('date2','Bitiş tarihi','YYYY-AA-GG')+btn('Gün farkını hesapla','runDateDiff()');break;
+case'multiplication':body=select('tableNo','Çalışılacak tablo',Array.from({length:12},(_,i)=>[String(i+1),String(i+1)+'’ler']))+`<div class="study-tip">Soruyu üret, cevabını yaz ve kontrol et. Her yeni soruda farklı bir işlem gelir.</div>`+btn('Yeni soru','newMultiplicationQuestion()')+field('studentAnswer','Cevabın','Sonucu yaz')+btn('Cevabı kontrol et','checkMultiplicationAnswer()');break;
+case'fraction':body=field('num1','1. kesir payı','1')+field('den1','1. kesir paydası','2')+select('fractionOp','İşlem',[['+','Toplama'],['-','Çıkarma'],['*','Çarpma'],['/','Bölme']])+field('num2','2. kesir payı','1')+field('den2','2. kesir paydası','3')+btn('Kesirleri hesapla','runFraction()')+`<div class="study-tip">Payda sıfır olamaz. Sonuç mümkün olduğunda sadeleştirilir.</div>`;break;
+case'percentlesson':body=field('percentBase','Sayı','200')+field('percentRate','Yüzde oranı','15')+select('percentMode','İşlem',[['of','Sayının belirtilen yüzdesini bul'],['add','Sayıya yüzde ekle'],['subtract','Sayıdan yüzde çıkar']])+btn('Hesapla','runLessonPercent()');break;
+case'geometry':body=select('shape','Şekil',[['rect','Dikdörtgen'],['triangle','Üçgen (taban-yükseklik)'],['circle','Daire']])+field('measureA','Kenar / taban / yarıçap','5')+field('measureB','Diğer kenar / yükseklik','3')+btn('Hesapla','runGeometry()')+`<div class="study-tip">Sonuçlar temel geometri formüllerine göre yaklaşık değerlerle gösterilir.</div>`;break;
 }
 shell(t,body);if(id==='notes')renderNotes();if(id==='todo')renderTodos();
 }
@@ -158,6 +230,46 @@ function readFile(){let f=$('file').files[0];if(!f){out('Önce dosya seç.');ret
 function downloadText(){let blob=new Blob([val('txt')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=(val('filename').trim()||'nexora-notu.txt');a.click();URL.revokeObjectURL(url);out('İndirme başlatıldı.')}
 function toggleWatch(){if(watchTimer){clearInterval(watchTimer);watchTimer=null;elapsed+=Date.now()-stopwatchStart}else{stopwatchStart=Date.now();watchTimer=setInterval(()=>{let ms=elapsed+Date.now()-stopwatchStart;$('clock').textContent=`${String(Math.floor(ms/60000)).padStart(2,'0')}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}.${Math.floor(ms%1000/100)}`},100)}}
 function resetWatch(){if(watchTimer)clearInterval(watchTimer);watchTimer=null;elapsed=0;stopwatchStart=null;$('clock').textContent='00:00.0'}
-renderTiles();updateStats();
+
+// NEXORA AI client: the API key stays on the server, never in this APK.
+let aiMessages = [];
+try { aiMessages = JSON.parse(localStorage.getItem('nx_ai_messages') || '[]'); } catch (_) { aiMessages = []; }
+let aiSending = false;
+function saveAiEndpoint(){
+ const raw = ($('aiEndpoint').value || '').trim().replace(/\/+$/, '');
+ if(!raw){localStorage.removeItem('nx_ai_endpoint');$('aiStatus').textContent='Sunucu adresi temizlendi.';return;}
+ let parsed; try { parsed = new URL(raw); } catch (_) { $('aiStatus').textContent='Geçerli bir sunucu adresi gir.'; return; }
+ if(parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.search || parsed.hash || parsed.pathname !== '/') { $('aiStatus').textContent='Yalnızca https:// ile başlayan sunucunun ana adresini gir.'; return; }
+ localStorage.setItem('nx_ai_endpoint', raw); $('aiEndpoint').value=raw; $('aiStatus').textContent='Sunucu adresi bu cihaza kaydedildi.';
+}
+function renderAiMessages(){
+ const log=$('aiChatLog'); if(!log)return; log.textContent='';
+ if(!aiMessages.length){const empty=document.createElement('div');empty.className='ai-empty';empty.textContent='Henüz sohbet başlamadı. Yukarıdaki örneklerden birini seçebilir veya mesajını yazabilirsin.';log.appendChild(empty);return;}
+ aiMessages.slice(-40).forEach(m=>{const box=document.createElement('div');box.className='ai-msg '+(m.role==='assistant'?'assistant':'user');const author=document.createElement('span');author.className='ai-author';author.textContent=m.role==='assistant'?'NEXORA AI':'SEN';const body=document.createElement('div');body.textContent=String(m.content||'');box.append(author,body);log.appendChild(box);});
+ log.scrollTop=log.scrollHeight;
+}
+function saveAiMessages(){aiMessages=aiMessages.slice(-40);try{localStorage.setItem('nx_ai_messages',JSON.stringify(aiMessages));}catch(e){$('aiStatus').textContent='Sohbet geçmişi saklanamadı; cihaz depolaması dolu olabilir.';}}
+function useAiPrompt(text){$('aiInput').value=text;$('aiInput').focus();}
+function clearAiChat(){if(!confirm('Bu cihazdaki NEXORA AI sohbet geçmişi silinsin mi?'))return;aiMessages=[];saveAiMessages();renderAiMessages();$('aiStatus').textContent='Sohbet geçmişi temizlendi.';}
+async function sendAiMessage(){
+ if(aiSending)return;
+ const input=$('aiInput'); const text=(input.value||'').trim(); if(!text)return;
+ const endpoint=localStorage.getItem('nx_ai_endpoint');
+ if(!endpoint){$('aiStatus').textContent='Önce Bağlantı ayarları bölümünden AI sunucu adresini kaydet.';$('aiConfig').open=true;return;}
+ aiMessages.push({role:'user',content:text});input.value='';saveAiMessages();renderAiMessages();
+ aiSending=true;$('aiSend').disabled=true;$('aiSend').textContent='...';$('aiStatus').textContent='NEXORA AI yanıt hazırlıyor…';
+ try{
+  const response=await fetch(endpoint+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:aiMessages.slice(-20).map(m=>({role:m.role,content:m.content}))})});
+  let data={};try{data=await response.json();}catch(_){}
+  if(!response.ok)throw new Error(data.error||('Sunucu hatası ('+response.status+').'));
+  if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('AI sunucusu boş yanıt döndürdü.');
+  aiMessages.push({role:'assistant',content:data.reply.trim()});saveAiMessages();renderAiMessages();$('aiStatus').textContent='Yanıt hazır.';
+ }catch(e){$('aiStatus').textContent='Bağlantı kurulamadı: '+(e.message||'Sunucuyu kontrol et.');}
+ finally{aiSending=false;$('aiSend').disabled=false;$('aiSend').textContent='Gönder ➤';}
+}
+const aiInputElement=$('aiInput');
+if(aiInputElement)aiInputElement.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAiMessage();}});
+
+renderTiles();updateStats();calcRefresh();
 </script>
 </body></html>
