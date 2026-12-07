@@ -8,10 +8,10 @@ services:
     startCommand: npm start
     healthCheckPath: /health
     envVars:
-      - key: OPENAI_API_KEY
+      - key: GOOGLE_API_KEY
         sync: false
-      - key: OPENAI_MODEL
-        value: gpt-6.2-sol
+      - key: GOOGLE_MODEL
+        value: gemini-2.5-flash
       - key: MAX_OUTPUT_TOKENS
         value: "1200"
       - key: MAX_INPUT_CHARS
