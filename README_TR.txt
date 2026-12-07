@@ -23,3 +23,12 @@ NOTLAR:
 - Mevcut araçlar HTML uygulamasındaki özelliklerdir. Bu paket tek başına
   200 özellik eklemez; var olan arayüzü Android uygulaması içinde açar.
 - Paket internet izni istemez; uygulama içeriği assets klasöründen yerel açılır.
+
+
+NEXORA STORE – OKUL ARAÇLARI GÜNCELLEMESİ
+- Açılış ekranına hızlı hesap makinesi eklendi.
+- Çarpım tablosu alıştırması eklendi.
+- Kesir hesaplayıcı eklendi.
+- Yüzde bulma aracı eklendi.
+- Temel geometri yardımcısı eklendi.
+- Mevcut araçlar, favoriler, notlar ve görev listesi korunmuştur.
