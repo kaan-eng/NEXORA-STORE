@@ -101,12 +101,7 @@ footer{text-align:center;color:#667a9b;font-size:11px;margin:30px 0 10px}
 <section id="ai" class="hidden">
  <div class="section-title"><h2>✦ NEXORA AI</h2><span>ÇEVRİMİÇİ ASİSTAN</span></div>
  <div class="ai-hero"><h2>Merhaba, ben NEXORA AI.</h2><p>Merak ettiklerini sor; ders, matematik, yazı, kodlama ve günlük konularda birlikte çalışalım.</p></div>
- <details class="panel ai-config" id="aiConfig">
-  <summary>Bağlantı ayarları</summary>
-  <div class="field"><label for="aiEndpoint">NEXORA AI sunucu adresi</label><input id="aiEndpoint" type="url" inputmode="url" placeholder="https://senin-sunucun.onrender.com"></div>
-  <button class="action primary" onclick="saveAiEndpoint()">Sunucu adresini kaydet</button>
-  <p class="ai-hint">Bu alan, AI sunucusu internette yayımlandıktan sonra doldurulur. Adres HTTPS ile başlamalı ve yalnızca sunucunun ana adresi olmalıdır.</p>
- </details>
+
  <div id="aiChatLog" class="ai-chat-log" role="log" aria-live="polite"></div>
  <div class="ai-chips">
   <button class="ai-chip" onclick="useAiPrompt('Bu matematik konusunu adım adım anlatır mısın?')">Matematik anlat</button>
@@ -195,7 +190,7 @@ function runGeometry(){safeRun(()=>{let shape=val('shape'),a=num('measureA'),b=n
 function updateStats(){$('toolCount').textContent=tools.length+'+';$('favCount').textContent=favorites.length;$('noteCount').textContent=notes.length}
 function renderTiles(){let q=($('search')?.value||'').toLocaleLowerCase('tr');$('tiles').innerHTML='';tools.filter(t=>(t.name+' '+t.cat+' '+t.desc).toLocaleLowerCase('tr').includes(q)).forEach(t=>$('tiles').append(tile(t)))}
 function tile(t){let b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="ico">${t.icon}</span><b>${t.name}</b><small>${t.desc}</small><small style="display:block;margin-top:8px;color:#56e7ff">${t.cat}</small>`;b.onclick=()=>openTool(t.id);return b}
-function showTab(id,btn){['home','toolView','favorites','about','ai'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='favorites'){let el=$('favTiles');el.innerHTML='';tools.filter(t=>favorites.includes(t.id)).forEach(t=>el.append(tile(t)));if(!el.children.length)el.innerHTML='<p class="muted">Henüz favori eklenmedi.</p>'}if(id==='ai'){renderAiMessages();$('aiEndpoint').value=localStorage.getItem('nx_ai_endpoint')||''}}
+function showTab(id,btn){['home','toolView','favorites','about','ai'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='favorites'){let el=$('favTiles');el.innerHTML='';tools.filter(t=>favorites.includes(t.id)).forEach(t=>el.append(tile(t)));if(!el.children.length)el.innerHTML='<p class="muted">Henüz favori eklenmedi.</p>'}if(id==='ai'){renderAiMessages()}}
 function goHome(){showTab('home',document.querySelector('nav button'))}
 function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('nx_favs',JSON.stringify(favorites));updateStats();let b=$('favBtn');if(b)b.textContent=favorites.includes(id)?'★ Favorilerden çıkar':'☆ Favorilere ekle'}
 function shell(t,body){$('home').classList.add('hidden');$('favorites').classList.add('hidden');$('about').classList.add('hidden');$('toolView').classList.remove('hidden');$('toolContent').innerHTML=`<div class="panel"><div class="section-title"><h2>${t.icon} ${t.name}</h2><span>${t.cat}</span></div><p class="muted">${t.desc}</p><button id="favBtn" class="action" onclick="toggleFav('${t.id}')">${favorites.includes(t.id)?'★ Favorilerden çıkar':'☆ Favorilere ekle'}</button>${body}<div id="result" class="result" aria-live="polite">Sonuç burada görüntülenir.</div></div>`}
@@ -277,13 +272,7 @@ function resetWatch(){if(watchTimer)clearInterval(watchTimer);watchTimer=null;el
 let aiMessages = [];
 try { aiMessages = JSON.parse(localStorage.getItem('nx_ai_messages') || '[]'); } catch (_) { aiMessages = []; }
 let aiSending = false;
-function saveAiEndpoint(){
- const raw = ($('aiEndpoint').value || '').trim().replace(/\/+$/, '');
- if(!raw){localStorage.removeItem('nx_ai_endpoint');$('aiStatus').textContent='Sunucu adresi temizlendi.';return;}
- let parsed; try { parsed = new URL(raw); } catch (_) { $('aiStatus').textContent='Geçerli bir sunucu adresi gir.'; return; }
- if(parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.search || parsed.hash || parsed.pathname !== '/') { $('aiStatus').textContent='Yalnızca https:// ile başlayan sunucunun ana adresini gir.'; return; }
- localStorage.setItem('nx_ai_endpoint', raw); $('aiEndpoint').value=raw; $('aiStatus').textContent='Sunucu adresi bu cihaza kaydedildi.';
-}
+const AI_ENDPOINT = 'https://nexora-ai-server-1.onrender.com';
 function renderAiMessages(){
  const log=$('aiChatLog'); if(!log)return; log.textContent='';
  if(!aiMessages.length){const empty=document.createElement('div');empty.className='ai-empty';empty.textContent='Henüz sohbet başlamadı. Yukarıdaki örneklerden birini seçebilir veya mesajını yazabilirsin.';log.appendChild(empty);return;}
@@ -303,8 +292,8 @@ function clearAiChat(){
 async function sendAiMessage(){
  if(aiSending)return;
  const input=$('aiInput'); const text=(input.value||'').trim(); if(!text)return;
- const endpoint=(localStorage.getItem('nx_ai_endpoint')||'https://nexora-ai-server-1.onrender.com').replace(/\/+$/,'');
- if(!endpoint){$('aiStatus').textContent='Önce Bağlantı ayarları bölümünden AI sunucu adresini kaydet.';$('aiConfig').open=true;return;}
+ const endpoint=AI_ENDPOINT;
+ 
  aiMessages.push({role:'user',content:text});input.value='';saveAiMessages();renderAiMessages();
  aiSending=true;$('aiSend').disabled=true;$('aiSend').textContent='...';$('aiStatus').textContent='NEXORA AI yanıt hazırlıyor…';
  try{
@@ -324,7 +313,7 @@ async function generateAiImage(){
 
  const button=$('aiImageButton');
  const result=$('aiImageResult');
- const endpoint=(localStorage.getItem('nx_ai_endpoint')||'https://nexora-ai-server-1.onrender.com').replace(/\/+$/,'');
+ const endpoint=AI_ENDPOINT;
 
  button.disabled=true;
  button.textContent='Görsel hazırlanıyor...';
