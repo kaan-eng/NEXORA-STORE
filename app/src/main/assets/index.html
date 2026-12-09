@@ -48,10 +48,32 @@ footer{text-align:center;color:#667a9b;font-size:11px;margin:30px 0 10px}
   box-shadow:0 0 16px #00e5ff55;
 }
 
+
+/* NEXORA NEON ANIMATION */
+.brand-logo {
+  animation: nxNeonPulse 2.4s ease-in-out infinite;
+  will-change: filter, transform;
+}
+@keyframes nxNeonPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px #00e5ff)
+            drop-shadow(0 0 8px #b17cff);
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px #00e5ff)
+            drop-shadow(0 0 20px #b17cff);
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo { animation: none; }
+}
+
 </style>
 </head>
 <body>
-<header><div class="brand"><img class="brand-logo" src="reze/neon-logo.png" alt="NEXORA">NEXORA <span style="color:#b17cff">STORE</span><small>CALCULATOR • STUDY • TOOLS</small></div><span class="pill">● OFFLINE READY</span></header>
+<header><div class="brand"><img class="brand-logo" src="reze/logos/h7.png" alt="NEXORA">NEXORA <span style="color:#b17cff">STORE</span><small>CALCULATOR • STUDY • TOOLS</small></div><span class="pill">● OFFLINE READY</span></header>
 <main>
 <section id="home">
  <button class="ai-launch" onclick="showTab('ai',document.getElementById('aiNav'))"><span><strong>✦ NEXORA AI</strong><small>Çalış, öğren, sorularını sohbet ederek sor</small></span><span class="ai-mark">✧</span></button>
@@ -356,4 +378,26 @@ if(aiInputElement)aiInputElement.addEventListener('keydown',e=>{if(e.key==='Ente
 
 renderTiles();updateStats();calcRefresh();
 </script>
+
+<!-- NEXORA NEON LOGO ROTATION -->
+<script>
+(() => {
+  const logo = document.querySelector('.brand-logo');
+  if (!logo) return;
+
+  const logos = [
+    'reze/logos/AE.png',
+    'reze/logos/h7.png',
+    'reze/logos/9X.png',
+    'reze/logos/4d.png'
+  ];
+
+  let index = 1;
+  setInterval(() => {
+    index = (index + 1) % logos.length;
+    logo.src = logos[index];
+  }, 3500);
+})();
+</script>
+
 </body></html>
