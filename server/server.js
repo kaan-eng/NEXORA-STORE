@@ -3,6 +3,10 @@ import http from "node:http";
 const PORT = Number(process.env.PORT || 3000);
 const API_KEY = process.env.GOOGLE_API_KEY;
 const MODEL = process.env.GOOGLE_MODEL || "gemini-2.5-flash";
+
+const IMAGE_MODELS = (process.env.IMAGE_MODELS ||
+  "gemini-3.1-flash-image-preview,gemini-3.1-flash-image,gemini-2.5-flash-image")
+  .split(",").map(x => x.trim()).filter(Boolean);
 const MAX_OUTPUT_TOKENS = Math.max(128, Math.min(4000, Number(process.env.MAX_OUTPUT_TOKENS || 1200)));
 const MAX_INPUT_CHARS = Math.max(1000, Math.min(30000, Number(process.env.MAX_INPUT_CHARS || 14000)));
 const RATE_LIMIT_MAX = Math.max(5, Math.min(300, Number(process.env.RATE_LIMIT_MAX || 40)));
@@ -76,6 +80,49 @@ async function readJson(req) {
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 
+
+async function generateImage(prompt) {
+  for (const model of IMAGE_MODELS) {
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": API_KEY
+          },
+          body: JSON.stringify({
+            contents: [{
+              role: "user",
+              parts: [{ text: "Create an image: " + prompt }]
+            }],
+            generationConfig: {
+              responseModalities: ["TEXT", "IMAGE"]
+            }
+          }),
+          signal: AbortSignal.timeout(50000)
+        }
+      );
+
+      if (!response.ok) continue;
+
+      const data = await response.json();
+      const parts = data.candidates?.[0]?.content?.parts || [];
+      const part = parts.find(x => x.inlineData || x.inline_data);
+      const image = part && (part.inlineData || part.inline_data);
+
+      if (image?.data) {
+        return {
+          mime: image.mimeType || image.mime_type || "image/png",
+          data: image.data
+        };
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+
 const server = http.createServer(async (req, res) => {
   if (req.method === "OPTIONS") return send(res, 204, {});
 
@@ -85,7 +132,7 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, { ok: true, service: "NEXORA AI", provider: "Google Gemini" });
   }
 
-  if (req.method !== "POST" || url.pathname !== "/api/chat") {
+  if (req.method !== "POST" || !["/api/chat", "/api/image"].includes(url.pathname)) {
     return send(res, 404, { error: "Endpoint bulunamadı." });
   }
 
@@ -106,6 +153,17 @@ const server = http.createServer(async (req, res) => {
         ? "İstek boyutu çok büyük."
         : "Geçerli JSON gönderilmedi."
     });
+  }
+
+
+  if (url.pathname === "/api/image") {
+    const prompt = typeof body.prompt === "string" ? body.prompt.trim().slice(0, 500) : "";
+    if (!prompt) return send(res, 400, { error: "Resim tarifi boş." });
+
+    const image = await generateImage(prompt);
+    if (!image) return send(res, 502, { error: "Görsel oluşturulamadı. Model ayarlarını kontrol et." });
+
+    return send(res, 200, { image, source: "gemini" });
   }
 
   if (!Array.isArray(body.messages) || body.messages.length === 0) {

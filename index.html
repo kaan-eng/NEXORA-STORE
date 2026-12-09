@@ -261,7 +261,7 @@ function clearAiChat(){
 async function sendAiMessage(){
  if(aiSending)return;
  const input=$('aiInput'); const text=(input.value||'').trim(); if(!text)return;
- const endpoint='https://nexora-ai-server-1.onrender.com';
+ const endpoint=(localStorage.getItem('nx_ai_endpoint')||'https://nexora-ai-server-1.onrender.com').replace(/\/+$/,'');
  if(!endpoint){$('aiStatus').textContent='Önce Bağlantı ayarları bölümünden AI sunucu adresini kaydet.';$('aiConfig').open=true;return;}
  aiMessages.push({role:'user',content:text});input.value='';saveAiMessages();renderAiMessages();
  aiSending=true;$('aiSend').disabled=true;$('aiSend').textContent='...';$('aiStatus').textContent='NEXORA AI yanıt hazırlıyor…';
