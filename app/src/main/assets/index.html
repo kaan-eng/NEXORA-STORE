@@ -392,10 +392,20 @@ renderTiles();updateStats();calcRefresh();
     'reze/logos/4d.png'
   ];
 
-  let index = 1;
+  let index = 0;
+  console.log('NEXORA logo rotation started');
+
+  logos.forEach(src => {
+    const img = new Image();
+    img.onload = () => console.log('LOGO OK:', src);
+    img.onerror = () => console.error('LOGO ERROR:', src);
+    img.src = src;
+  });
+
   setInterval(() => {
     index = (index + 1) % logos.length;
     logo.src = logos[index];
+    console.log('NEXORA logo:', logos[index]);
   }, 3500);
 })();
 </script>
