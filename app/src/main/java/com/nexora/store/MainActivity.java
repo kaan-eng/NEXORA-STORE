@@ -26,7 +26,7 @@ import androidx.webkit.WebViewClientCompat;
 public class MainActivity extends Activity {
     private WebView webView;
     private WebViewAssetLoader assetLoader;
-    private View splash;
+    private FrameLayout splash;
     private View progressFill;
     private FrameLayout progressTrack;
     private TextView percentText;
