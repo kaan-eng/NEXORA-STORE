@@ -250,11 +250,18 @@ function renderAiMessages(){
 }
 function saveAiMessages(){aiMessages=aiMessages.slice(-40);try{localStorage.setItem('nx_ai_messages',JSON.stringify(aiMessages));}catch(e){$('aiStatus').textContent='Sohbet geçmişi saklanamadı; cihaz depolaması dolu olabilir.';}}
 function useAiPrompt(text){$('aiInput').value=text;$('aiInput').focus();}
-function clearAiChat(){if(!confirm('Bu cihazdaki NEXORA AI sohbet geçmişi silinsin mi?'))return;aiMessages=[];saveAiMessages();renderAiMessages();$('aiStatus').textContent='Sohbet geçmişi temizlendi.';}
+function clearAiChat(){
+ aiMessages=[];
+ localStorage.removeItem('nx_ai_messages');
+ const log=$('aiMessages');
+ if(log)log.innerHTML='';
+ renderAiMessages();
+ $('aiStatus').textContent='Sohbet silindi.';
+}
 async function sendAiMessage(){
  if(aiSending)return;
  const input=$('aiInput'); const text=(input.value||'').trim(); if(!text)return;
- const endpoint=localStorage.getItem('nx_ai_endpoint');
+ const endpoint='https://nexora-ai-server-1.onrender.com';
  if(!endpoint){$('aiStatus').textContent='Önce Bağlantı ayarları bölümünden AI sunucu adresini kaydet.';$('aiConfig').open=true;return;}
  aiMessages.push({role:'user',content:text});input.value='';saveAiMessages();renderAiMessages();
  aiSending=true;$('aiSend').disabled=true;$('aiSend').textContent='...';$('aiStatus').textContent='NEXORA AI yanıt hazırlıyor…';
