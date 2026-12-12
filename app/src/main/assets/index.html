@@ -23,7 +23,7 @@ button.action{border:1px solid #45658d;background:linear-gradient(110deg,#163b55
 .hidden{display:none!important}.muted{color:var(--muted)}.back{margin-bottom:14px}.list{padding-left:20px;color:var(--muted);line-height:1.8}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;justify-content:center;gap:8px;padding:10px;background:#080b18ed;border-top:1px solid var(--line);backdrop-filter:blur(14px)}nav button{background:transparent;border:0;color:var(--muted);padding:8px 12px;border-radius:10px;font-size:12px}nav button.active{color:var(--cyan);background:#15243c}
 footer{text-align:center;color:#667a9b;font-size:11px;margin:30px 0 10px}
-.calc-card{border:1px solid #365779;border-radius:22px;padding:17px;margin:0 0 20px;background:linear-gradient(145deg,#111f37,#17142d 78%);box-shadow:0 14px 42px #0006, inset 0 1px #ffffff0d}.calc-top{display:flex;justify-content:space-between;align-items:center}.calc-kicker{font-size:10px;letter-spacing:.16em;color:var(--cyan);font-weight:800}.calc-caption{font-size:13px;color:var(--muted);margin-top:4px}.calc-live{font-size:10px;color:var(--green);letter-spacing:.1em}.calc-display{margin:16px 0 13px;padding:16px 13px;min-height:72px;border:1px solid #304969;border-radius:13px;background:#070e1c;text-align:right;font-size:clamp(28px,8vw,38px);font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere;color:#f3f8ff;box-shadow:inset 0 3px 14px #0008}.calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.calc-key{min-height:54px;border:1px solid #2c4262;border-radius:13px;background:linear-gradient(145deg,#1a2942,#101a2e);color:var(--text);font-size:19px;font-weight:700;cursor:pointer}.calc-key:active{transform:scale(.97);border-color:var(--cyan)}.calc-key.utility{color:#8feaff;background:#10283a}.calc-key.operator{color:#c5a4ff;background:#251c3c;border-color:#4a3970}.calc-key.equals{color:#06121b;background:linear-gradient(120deg,#56e7ff,#9c8cff);border:0}.calc-hint{font-size:11px;color:var(--muted);margin:12px 2px 0}.study-tip{padding:12px;border-radius:12px;border:1px solid #315579;background:#0a1728;color:#b9cce8;font-size:12px;margin:10px 0}@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 
 .ai-launch{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:17px 18px;margin:0 0 18px;border:1px solid #39708c;border-radius:18px;color:var(--text);background:linear-gradient(115deg,#102b42,#21183c);box-shadow:0 10px 32px #0005;cursor:pointer}
 .ai-launch strong{display:block;font-size:17px;color:var(--cyan);letter-spacing:.06em}.ai-launch small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.ai-launch .ai-mark{font-size:27px;color:#a78bfa;text-shadow:0 0 18px #56e7ff66}
@@ -73,26 +73,15 @@ footer{text-align:center;color:#667a9b;font-size:11px;margin:30px 0 10px}
 </style>
 </head>
 <body>
-<header><div class="brand"><img class="brand-logo" src="reze/logos/h7.png" alt="NEXORA">NEXORA <span style="color:#b17cff">STORE</span><small>CALCULATOR • STUDY • TOOLS</small></div><span class="pill">● OFFLINE READY</span></header>
+<header><div class="brand"><img class="brand-logo" src="reze/logos/h7.png" alt="NEXORA">NEXORA <span style="color:#b17cff">STORE</span><small>EVERYDAY • CREATIVE • TOOLS</small></div><span class="pill">● OFFLINE READY</span></header>
 <main>
 <section id="home">
  <button class="ai-launch" onclick="showTab('ai',document.getElementById('aiNav'))"><span><strong>✦ NEXORA AI</strong><small>Çalış, öğren, sorularını sohbet ederek sor</small></span><span class="ai-mark">✧</span></button>
- <section class="calc-card" aria-label="Hesap makinesi">
-  <div class="calc-top"><div><span class="calc-kicker">NEXORA • HESAP MAKİNESİ</span><div class="calc-caption">Hızlı hesaplama alanı</div></div><span class="calc-live">● HAZIR</span></div>
-  <div id="calcDisplay" class="calc-display" aria-live="polite">0</div>
-  <div class="calc-keys">
-   <button class="calc-key utility" onclick="calcClear()">AC</button><button class="calc-key utility" onclick="calcPress('(')">(</button><button class="calc-key utility" onclick="calcPress(')')">)</button><button class="calc-key operator" onclick="calcPress('/')">÷</button>
-   <button class="calc-key" onclick="calcPress('7')">7</button><button class="calc-key" onclick="calcPress('8')">8</button><button class="calc-key" onclick="calcPress('9')">9</button><button class="calc-key operator" onclick="calcPress('*')">×</button>
-   <button class="calc-key" onclick="calcPress('4')">4</button><button class="calc-key" onclick="calcPress('5')">5</button><button class="calc-key" onclick="calcPress('6')">6</button><button class="calc-key operator" onclick="calcPress('-')">−</button>
-   <button class="calc-key" onclick="calcPress('1')">1</button><button class="calc-key" onclick="calcPress('2')">2</button><button class="calc-key" onclick="calcPress('3')">3</button><button class="calc-key operator" onclick="calcPress('+')">+</button>
-   <button class="calc-key utility" onclick="calcBackspace()">⌫</button><button class="calc-key" onclick="calcPress('0')">0</button><button class="calc-key" onclick="calcPress('.')">.</button><button class="calc-key equals" onclick="calcEquals()">=</button>
-  </div>
-  <p class="calc-hint">Bilimsel işlemler ve ders yardımcıları aşağıdaki araçlar bölümünde.</p>
- </section>
- <div class="hero"><h1>Derslerin ve günlük hayatın için <span class="glow">akıllı araçlar.</span></h1><p>Hesapla, öğren, dönüştür ve notlarını düzenle. Temel araçlar çevrimdışı çalışır.</p>
+ 
+ <div class="hero"><h1>Günlük hayatın ve üretkenliğin için <span class="glow">akıllı araçlar.</span></h1><p>Dönüştür, üret, düzenle ve notlarını yönet. Temel araçlar çevrimdışı çalışır.</p>
  <input id="search" class="search" placeholder="⌕  Araç ara... (ör. yüzde, metin, JSON)" oninput="renderTiles()">
- <div class="stats"><div class="stat"><b id="toolCount">32+</b><span>Çalışan araç</span></div><div class="stat"><b id="favCount">0</b><span>Favori</span></div><div class="stat"><b id="noteCount">0</b><span>Not</span></div></div></div>
- <div class="section-title"><h2>Ders ve yardımcı araçlar</h2><span>Bir araç seç</span></div><div id="tiles" class="grid"></div>
+ <div class="stats"><div class="stat"><b id="toolCount">26+</b><span>Çalışan araç</span></div><div class="stat"><b id="favCount">0</b><span>Favori</span></div><div class="stat"><b id="noteCount">0</b><span>Not</span></div></div></div>
+ <div class="section-title"><h2>Araçlar</h2><span>Bir araç seç</span></div><div id="tiles" class="grid"></div>
  <div class="section-title"><h2>Hakkında</h2><span>NEXORA 2.0</span></div><div class="panel"><p class="muted">Bu sürüm tarayıcı tabanlıdır. Android telefonda ana ekrana eklenebilir; Termux'ta yerel sunucuyla açılabilir. Notlar bu cihazın tarayıcısında saklanır. İnternet bağlantısı veya hesap gerekmez.</p></div>
 </section>
 <section id="toolView" class="hidden"><button class="action back" onclick="goHome()">← Ana menü</button><div id="toolContent"></div></section>
@@ -122,10 +111,6 @@ footer{text-align:center;color:#667a9b;font-size:11px;margin:30px 0 10px}
 <nav><button class="active" onclick="showTab('home',this)">⌂ Ana Sayfa</button><button id="aiNav" onclick="showTab('ai',this)">✦ NEXORA AI</button><button onclick="showTab('favorites',this)">☆ Favoriler</button><button onclick="showTab('about',this)">ⓘ Hakkında</button></nav>
 <script>
 const tools=[
-{id:'calc',cat:'Hesaplama',icon:'∑',name:'Hesap makinesi',desc:'Dört işlem, üs, kök, yüzde'},
-{id:'scientific',cat:'Hesaplama',icon:'π',name:'Bilimsel hesaplama',desc:'Sin, cos, tan, log, ln'},
-{id:'stats',cat:'Hesaplama',icon:'▥',name:'İstatistik',desc:'Ortalama, medyan, min, max'},
-{id:'finance',cat:'Hesaplama',icon:'₺',name:'Finans hesapları',desc:'KDV, indirim, faiz, bahşiş'},
 {id:'length',cat:'Dönüştürücü',icon:'↔',name:'Uzunluk dönüştür',desc:'mm, cm, m, km, mil'},
 {id:'weight',cat:'Dönüştürücü',icon:'⚖',name:'Ağırlık dönüştür',desc:'mg, g, kg, pound'},
 {id:'temp',cat:'Dönüştürücü',icon:'℃',name:'Sıcaklık dönüştür',desc:'Celsius, Fahrenheit, Kelvin'},
@@ -151,42 +136,25 @@ const tools=[
 {id:'todo',cat:'Üretkenlik',icon:'☑',name:'Görev listesi',desc:'Görev ekle ve tamamla'},
 {id:'filetext',cat:'Dosya',icon:'⇧',name:'Metin dosyası oku',desc:'Metin dosyasını aç'},
 {id:'download',cat:'Dosya',icon:'⇩',name:'Metin dosyası oluştur',desc:'İçeriği TXT olarak indir'},
-{id:'tip',cat:'Hesaplama',icon:'％',name:'Bahşiş hesaplayıcı',desc:'Kişi başı tutarı hesapla'},
-{id:'discount',cat:'Hesaplama',icon:'％',name:'İndirim hesaplayıcı',desc:'İndirimli fiyatı bul'},
 {id:'age',cat:'Günlük',icon:'♧',name:'Tarih farkı',desc:'İki tarih arasındaki gün'},
-{id:'multiplication',cat:'Ders',icon:'×',name:'Çarpım tablosu',desc:'Çarpma alıştırması yap'},
-{id:'fraction',cat:'Ders',icon:'½',name:'Kesir hesaplayıcı',desc:'Kesirleri sadeleştir ve işle'},
-{id:'percentlesson',cat:'Ders',icon:'％',name:'Yüzde bulma',desc:'Bir sayının yüzdesini hesapla'},
-{id:'geometry',cat:'Ders',icon:'△',name:'Geometri yardımcısı',desc:'Dikdörtgen, üçgen ve daire'}
 ];
 let favorites=JSON.parse(localStorage.getItem('nx_favs')||'[]');
 let notes=JSON.parse(localStorage.getItem('nx_notes')||'[]');
 let todos=JSON.parse(localStorage.getItem('nx_todos')||'[]');
 let stopwatchStart=null,watchTimer=null,elapsed=0;
 const $=id=>document.getElementById(id);
-let calcExpression='';
-let currentMultiplicationAnswer=null;
-function calcRefresh(){const d=$('calcDisplay');if(d)d.textContent=calcExpression||'0'}
-function calcPress(v){if(calcExpression.length>48)return;if(v==='.'&&/[0-9.]+$/.test(calcExpression)){let m=calcExpression.match(/[0-9.]+$/)[0];if(m.includes('.'))return}calcExpression+=v;calcRefresh()}
-function calcClear(){calcExpression='';calcRefresh()}
-function calcBackspace(){calcExpression=calcExpression.slice(0,-1);calcRefresh()}
-function evaluateMathExpression(input){
- const tokens=input.match(/(?:\d+(?:\.\d*)?|\.\d+)|[()+\-*/]/g)||[];
- if(tokens.join('')!==input.replace(/\s+/g,''))throw Error('Geçersiz işlem');
- let pos=0;
- function primary(){let t=tokens[pos++];if(t==='+'||t==='-'){let v=primary();return t==='-'?-v:v}if(t==='('){let v=expression();if(tokens[pos++]!==')')throw Error('Parantezleri kontrol et');return v}if(t===undefined||!/^\d/.test(t)&&!/^\.\d/.test(t))throw Error('Sayı bekleniyor');return Number(t)}
- function power(){let v=primary();return v}
- function term(){let v=power();while(tokens[pos]==='*'||tokens[pos]==='/'){let op=tokens[pos++],r=power();if(op==='/'&&r===0)throw Error('Sıfıra bölme yapılamaz');v=op==='*'?v*r:v/r}return v}
- function expression(){let v=term();while(tokens[pos]==='+'||tokens[pos]==='-'){let op=tokens[pos++],r=term();v=op==='+'?v+r:v-r}return v}
- if(!tokens.length)throw Error('Önce işlem gir');let result=expression();if(pos!==tokens.length||!Number.isFinite(result))throw Error('İşlem hesaplanamadı');return result;
-}
-function calcEquals(){try{let r=evaluateMathExpression(calcExpression);calcExpression=String(Number(r.toPrecision(12)));calcRefresh()}catch(e){$('calcDisplay').textContent=e.message;}}
-function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){let t=b;b=a%b;a=t}return a||1}
-function newMultiplicationQuestion(){let n=Number(val('tableNo'));if(!n)n=1;let k=1+Math.floor(Math.random()*12);currentMultiplicationAnswer=n*k;out(`${n} × ${k} = ?`)}
-function checkMultiplicationAnswer(){if(currentMultiplicationAnswer===null){out('Önce yeni soru oluştur.');return}let a=Number(val('studentAnswer'));if(!Number.isFinite(a)){out('Bir sayı gir.');return}out(a===currentMultiplicationAnswer?'Doğru cevap! Tebrikler.':`Tekrar dene. İpucu: sonuç ${currentMultiplicationAnswer}.`);currentMultiplicationAnswer=null}
-function runFraction(){safeRun(()=>{let a=num('num1'),b=num('den1'),c=num('num2'),d=num('den2'),op=val('fractionOp');if(!Number.isInteger(a)||!Number.isInteger(b)||!Number.isInteger(c)||!Number.isInteger(d)||b===0||d===0)throw Error('Pay ve paydalar tam sayı olmalı; payda sıfır olamaz.');let n,den;if(op==='+'){n=a*d+c*b;den=b*d}else if(op==='-'){n=a*d-c*b;den=b*d}else if(op==='*'){n=a*c;den=b*d}else{if(c===0)throw Error('Sıfıra bölme yapılamaz.');n=a*d;den=b*c}if(den<0){n=-n;den=-den}let g=gcd(n,den);n/=g;den/=g;out(`Sonuç: ${n}/${den}${den===1?' (tam sayı: '+n+')':''}`)})}
-function runLessonPercent(){safeRun(()=>{let a=num('percentBase'),r=num('percentRate'),m=val('percentMode');if(r<0)throw Error('Yüzde oranı negatif olamaz.');let x=m==='of'?a*r/100:m==='add'?a*(1+r/100):a*(1-r/100);out(`Sonuç: ${Number(x.toFixed(6))}`)})}
-function runGeometry(){safeRun(()=>{let shape=val('shape'),a=num('measureA'),b=num('measureB'),area,perimeter;if(a<=0)throw Error('Ölçüler sıfırdan büyük olmalı.');if(shape==='rect'){if(b<=0)throw Error('İkinci kenar sıfırdan büyük olmalı.');area=a*b;perimeter=2*(a+b)}else if(shape==='triangle'){if(b<=0)throw Error('Yükseklik sıfırdan büyük olmalı.');area=a*b/2;out(`Alan: ${area}\n(Not: Bu girişlerle çevre hesaplanamaz.)`);return}else{area=Math.PI*a*a;perimeter=2*Math.PI*a}out(`Alan: ${Number(area.toFixed(4))}\nÇevre: ${Number(perimeter.toFixed(4))}`)})}
+
+
+
+
+
+
+
+
+
+
+
+
 function updateStats(){$('toolCount').textContent=tools.length+'+';$('favCount').textContent=favorites.length;$('noteCount').textContent=notes.length}
 function renderTiles(){let q=($('search')?.value||'').toLocaleLowerCase('tr');$('tiles').innerHTML='';tools.filter(t=>(t.name+' '+t.cat+' '+t.desc).toLocaleLowerCase('tr').includes(q)).forEach(t=>$('tiles').append(tile(t)))}
 function tile(t){let b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="ico">${t.icon}</span><b>${t.name}</b><small>${t.desc}</small><small style="display:block;margin-top:8px;color:#56e7ff">${t.cat}</small>`;b.onclick=()=>openTool(t.id);return b}
@@ -201,10 +169,6 @@ function select(id,label,opts){return `<div class="field"><label>${label}</label
 function btn(label,fn){return `<button class="action primary" onclick="${fn}">${label}</button>`}
 function openTool(id){let t=tools.find(x=>x.id===id);if(!t)return;let body='';
 switch(id){
-case'calc':body=field('a','İlk sayı')+select('op','İşlem',[['+','Toplama'],['-','Çıkarma'],['*','Çarpma'],['/','Bölme'],['^','Üs'],['%','İlk sayının ikinci sayı kadarı yüzde']])+field('b','İkinci sayı')+btn('Hesapla',`runCalc()`);break;
-case'scientific':body=field('x','Açı veya sayı')+select('op','İşlem',[['sin','sin (derece)'],['cos','cos (derece)'],['tan','tan (derece)'],['sqrt','Karekök'],['log','Log10'],['ln','Doğal log']])+btn('Hesapla','runSci()');break;
-case'stats':body=`<div class="field"><label>Sayıları virgülle ayır</label><textarea id="vals" placeholder="12, 15, 18, 20"></textarea></div>`+btn('İstatistikleri hesapla','runStats()');break;
-case'finance':body=field('amount','Tutar')+field('rate','Oran (%)')+select('kind','İşlem',[['vat','KDV ekle'],['discount','İndirim uygula'],['interest','Basit faiz']])+field('years','Süre (yıl) - faiz için')+btn('Hesapla','runFinance()');break;
 case'length':case'weight':case'time':case'data':{let maps={length:[['mm',.001],['cm',.01],['m',1],['km',1000],['mil',1609.344]],weight:[['mg',.000001],['g',.001],['kg',1],['lb',.45359237]],time:[['s',1],['dk',60],['saat',3600],['gün',86400]],data:[['B',1],['KB',1024],['MB',1048576],['GB',1073741824],['TB',1099511627776]]};let o=maps[id];body=field('x','Miktar')+select('from','Başlangıç birimi',o.map(x=>[x[0],x[0]]))+select('to','Hedef birim',o.map(x=>[x[0],x[0]]))+btn('Dönüştür',`runConvert('${id}')`);break}
 case'temp':body=field('x','Sıcaklık')+select('from','Başlangıç',[['C','Celsius'],['F','Fahrenheit'],['K','Kelvin']])+select('to','Hedef',[['C','Celsius'],['F','Fahrenheit'],['K','Kelvin']])+btn('Dönüştür','runTemp()');break;
 case'textcount':case'case':case'reverse':case'removeSpace':body=`<div class="field"><label>Metin</label><textarea id="txt" placeholder="Metnini buraya yaz..."></textarea></div>`+(id==='textcount'?btn('Say','runTextCount()'):id==='case'?btn('BÜYÜK HARF','runCase(true)')+btn('küçük harf','runCase(false)'):id==='reverse'?btn('Ters çevir','runReverse()'):btn('Boşlukları temizle','runSpaces()'));break;
@@ -224,21 +188,16 @@ case'notes':body=`<div class="field"><label>Yeni not</label><textarea id="note" 
 case'todo':body=field('task','Yeni görev','Görev açıklaması')+btn('Görev ekle','addTodo()')+`<div id="todoList"></div>`;break;
 case'filetext':body=`<div class="field"><label>Metin dosyası seç</label><input id="file" type="file" accept=".txt,.md,.csv,.json,text/plain"></div>`+btn('Dosyayı oku','readFile()');break;
 case'download':body=`<div class="field"><label>Dosya içeriği</label><textarea id="txt"></textarea></div>`+field('filename','Dosya adı','nexora-notu.txt')+btn('TXT indir','downloadText()');break;
-case'tip':case'discount':body=field('amount','Hesap tutarı')+field('rate','Oran (%)')+(id==='tip'?field('people','Kişi sayısı','1'):'')+btn('Hesapla',id==='tip'?'runTip()':'runDiscount()');break;
 case'age':body=field('date1','Başlangıç tarihi','YYYY-AA-GG')+field('date2','Bitiş tarihi','YYYY-AA-GG')+btn('Gün farkını hesapla','runDateDiff()');break;
-case'multiplication':body=select('tableNo','Çalışılacak tablo',Array.from({length:12},(_,i)=>[String(i+1),String(i+1)+'’ler']))+`<div class="study-tip">Soruyu üret, cevabını yaz ve kontrol et. Her yeni soruda farklı bir işlem gelir.</div>`+btn('Yeni soru','newMultiplicationQuestion()')+field('studentAnswer','Cevabın','Sonucu yaz')+btn('Cevabı kontrol et','checkMultiplicationAnswer()');break;
-case'fraction':body=field('num1','1. kesir payı','1')+field('den1','1. kesir paydası','2')+select('fractionOp','İşlem',[['+','Toplama'],['-','Çıkarma'],['*','Çarpma'],['/','Bölme']])+field('num2','2. kesir payı','1')+field('den2','2. kesir paydası','3')+btn('Kesirleri hesapla','runFraction()')+`<div class="study-tip">Payda sıfır olamaz. Sonuç mümkün olduğunda sadeleştirilir.</div>`;break;
-case'percentlesson':body=field('percentBase','Sayı','200')+field('percentRate','Yüzde oranı','15')+select('percentMode','İşlem',[['of','Sayının belirtilen yüzdesini bul'],['add','Sayıya yüzde ekle'],['subtract','Sayıdan yüzde çıkar']])+btn('Hesapla','runLessonPercent()');break;
-case'geometry':body=select('shape','Şekil',[['rect','Dikdörtgen'],['triangle','Üçgen (taban-yükseklik)'],['circle','Daire']])+field('measureA','Kenar / taban / yarıçap','5')+field('measureB','Diğer kenar / yükseklik','3')+btn('Hesapla','runGeometry()')+`<div class="study-tip">Sonuçlar temel geometri formüllerine göre yaklaşık değerlerle gösterilir.</div>`;break;
 }
 shell(t,body);if(id==='notes')renderNotes();if(id==='todo')renderTodos();
 }
 function num(id){let n=Number(val(id));if(!Number.isFinite(n))throw Error('Geçerli bir sayı gir.');return n}
 function safeRun(fn){try{fn()}catch(e){out('Hata: '+e.message)}}
-function runCalc(){safeRun(()=>{let a=num('a'),b=num('b'),op=val('op'),r;if(op==='+')r=a+b;else if(op==='-')r=a-b;else if(op==='*')r=a*b;else if(op==='/'){if(!b)throw Error('Sıfıra bölme yapılamaz.');r=a/b}else if(op==='^')r=a**b;else r=a*b/100;if(!Number.isFinite(r))throw Error('Sonuç hesaplanamadı.');out(r)})}
-function runSci(){safeRun(()=>{let x=num('x'),op=val('op'),r;if(op==='sin')r=Math.sin(x*Math.PI/180);if(op==='cos')r=Math.cos(x*Math.PI/180);if(op==='tan'){if(Math.abs(Math.cos(x*Math.PI/180))<1e-12)throw Error('Bu açıda tanımsız.');r=Math.tan(x*Math.PI/180)}if(op==='sqrt'){if(x<0)throw Error('Negatif sayının gerçek karekökü yok.');r=Math.sqrt(x)}if(op==='log'||op==='ln'){if(x<=0)throw Error('Logaritma girdisi sıfırdan büyük olmalı.');r=op==='log'?Math.log10(x):Math.log(x)}out(r)})}
-function runStats(){safeRun(()=>{let a=val('vals').split(',').map(x=>Number(x.trim()));if(!a.length||a.some(x=>!Number.isFinite(x)))throw Error('Virgülle ayrılmış geçerli sayılar gir.');a.sort((x,y)=>x-y);let sum=a.reduce((x,y)=>x+y,0),mid=a.length>>1,median=a.length%2?a[mid]:(a[mid-1]+a[mid])/2;out(`Sayı adedi: ${a.length}\nToplam: ${sum}\nOrtalama: ${sum/a.length}\nMedyan: ${median}\nMinimum: ${a[0]}\nMaksimum: ${a[a.length-1]}`)})}
-function runFinance(){safeRun(()=>{let a=num('amount'),r=num('rate'),k=val('kind');if(a<0||r<0)throw Error('Negatif tutar/oran kullanma.');let x=k==='vat'?a*(1+r/100):k==='discount'?a*(1-r/100):a*r*num('years')/100;out(x.toFixed(2))})}
+
+
+
+
 function runConvert(id){safeRun(()=>{let maps={length:{mm:.001,cm:.01,m:1,km:1000,mil:1609.344},weight:{mg:.000001,g:.001,kg:1,lb:.45359237},time:{s:1,dk:60,saat:3600,gün:86400},data:{B:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776}};let m=maps[id],x=num('x')*m[val('from')]/m[val('to')];out(x)})}
 function runTemp(){safeRun(()=>{let x=num('x'),f=val('from'),t=val('to'),c=f==='C'?x:f==='F'?(x-32)*5/9:x-273.15,r=t==='C'?c:t==='F'?c*9/5+32:c+273.15;out(r.toFixed(4)+' '+t)})}
 function runTextCount(){let s=val('txt');out(`Karakter: ${[...s].length}\nKelime: ${(s.trim().match(/\S+/g)||[]).length}\nSatır: ${s? s.split(/\r\n|\r|\n/).length:0}`)}
@@ -252,8 +211,8 @@ async function runHash(){try{let b=await crypto.subtle.digest('SHA-256',new Text
 function runColor(){safeRun(()=>{let h=val('hex').trim().replace('#','');if(!/^[0-9a-fA-F]{6}$/.test(h))throw Error('6 haneli HEX gir.');let n=parseInt(h,16);out(`RGB(${n>>16}, ${(n>>8)&255}, ${n&255})`)})}
 function runPassword(){safeRun(()=>{let n=num('len');if(!Number.isInteger(n)||n<8||n>64)throw Error('Uzunluk 8-64 arasında olmalı.');let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_';let a=new Uint32Array(n);crypto.getRandomValues(a);out([...a].map(x=>chars[x%chars.length]).join(''))})}
 function runRandom(){safeRun(()=>{let a=num('min'),b=num('max');if(!Number.isInteger(a)||!Number.isInteger(b)||a>b)throw Error('Tam sayı aralığını kontrol et.');out(Math.floor(Math.random()*(b-a+1))+a)})}
-function runTip(){safeRun(()=>{let a=num('amount'),r=num('rate'),p=num('people');if(a<0||r<0||p<1||!Number.isInteger(p))throw Error('Tutar/oran/kişi sayısını kontrol et.');out(`Bahşiş: ${(a*r/100).toFixed(2)}\nToplam: ${(a*(1+r/100)).toFixed(2)}\nKişi başı: ${(a*(1+r/100)/p).toFixed(2)}`)})}
-function runDiscount(){safeRun(()=>{let a=num('amount'),r=num('rate');if(a<0||r<0||r>100)throw Error('İndirim oranı 0-100 arasında olmalı.');out(`İndirim: ${(a*r/100).toFixed(2)}\nYeni fiyat: ${(a*(1-r/100)).toFixed(2)}`)})}
+
+
 function runDateDiff(){safeRun(()=>{let a=new Date(val('date1')),b=new Date(val('date2'));if(isNaN(a)||isNaN(b))throw Error('İki geçerli tarih gir.');out(Math.abs(Math.round((b-a)/86400000))+' gün')})}
 function saveNote(){let s=val('note').trim();if(!s){out('Boş not kaydedilmedi.');return}notes.unshift({text:s,date:new Date().toLocaleString('tr-TR')});localStorage.setItem('nx_notes',JSON.stringify(notes));updateStats();renderNotes();out('Not cihazına kaydedildi.')}
 function renderNotes(){let el=$('notesList');if(!el)return;el.innerHTML=notes.map((n,i)=>`<div class="panel"><small class="muted">${n.date}</small><p>${escapeHTML(n.text)}</p><button class="action danger" onclick="deleteNote(${i})">Sil</button></div>`).join('')||'<p class="muted">Henüz not yok.</p>'}
